@@ -40,5 +40,6 @@ owners = {
     "wys_monthly_summary": ["natalie", "gabe"],
     "wys_pull": ["gabe", "natalie"],
     "ksi_open_data": ["natalie", "david"],
-    "gtfs_pull": ["gabe", "dave"]
+    "gtfs_pull": ["gabe", "dave"],
+    "collisions_monitor_legacy_pipeline": ["Q", "natalie", "david"]
 }
