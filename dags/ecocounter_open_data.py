@@ -8,6 +8,8 @@ import logging
 import pendulum
 from functools import partial
 
+from slack_sdk import WebClient
+
 from airflow.sdk.bases.hook import BaseHook
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.providers.standard.sensors.date_time import DateTimeSensor
@@ -20,6 +22,8 @@ try:
     from dags.dag_owners import owners
     from bdit_dag_utils.utils.dag_functions import task_fail_slack_alert, slack_alert_data_quality, send_slack_msg, get_readme_docmd
     from bdit_dag_utils.utils.custom_operators import SQLCheckOperatorWithReturnValue
+    from bdit_dag_utils.utils.send_slack_imgs import send_msg_with_images
+    from volumes.ecocounter.data_checks.create_data_spike_graphs import create_data_spike_graphs
 except ModuleNotFoundError:
     raise ImportError("Cannot import DAG helper functions.")
 except ImportError:
@@ -34,6 +38,7 @@ DAG_OWNERS = owners.get(DAG_NAME, ["Unknown"])
 README_PATH = os.path.join(repo_path, 'volumes/ecocounter/readme.md')
 DOC_MD = get_readme_docmd(README_PATH, DAG_NAME)
 EXPORT_PATH = '/home/airflow/open_data/permanent-bike-counters' #'/data/open_data/permanent-bike-counters'
+GRAPH_EXPORT_PATH = '/data/home/dboucau/notes/1528/outputs' #replace this in pull request
 BASH_ENV = {
     'HOST': '{{ conn.ecocounter_bot.host }}',
     'LOGIN': '{{ conn.ecocounter_bot.login }}',
@@ -99,6 +104,7 @@ def ecocounter_open_data_dag():
             task_id="check_anomalous_ranges",
             sql=f"SELECT * FROM dboucau.open_data_anomalous_ranges_check()",
             conn_id="ecocounter_bot",
+            trigger_rule='all_done'
         )
     check_anomalous_ranges.doc_md = '''
     Flag any counts in the open_data tables which fall within ecocounter.anomalous_ranges
@@ -109,10 +115,27 @@ def ecocounter_open_data_dag():
             task_id="check_previous_years",
             sql=f"SELECT * FROM dboucau.open_data_previous_years_check()",
             conn_id="ecocounter_bot",
+            trigger_rule='all_done'
         )
     check_previous_years.doc_md = '''
     Flag any changes which occured in the last month and would require the DAG to be run for previous years
     '''
+
+    @task(trigger_rule='all_done', doc_md="""Check for any data spikes or 0 volumes in the past two months and create and save relevant graphs.""")
+    def check_data_spikes(**context):
+
+        # prepare slack connection
+        #proxy = f"http://{BaseHook.get_connection('slack').password}@proxy.toronto.ca:8080"
+        SLACK_TOKEN = BaseHook.get_connection("slack_token").password
+        client = WebClient(token=SLACK_TOKEN
+        #                    #, proxy=proxy
+                           )
+ 
+        file_list = create_data_spike_graphs(conn_id="ecocounter_bot", outpath=GRAPH_EXPORT_PATH)
+
+        msg=f":eco-counter: Ecocounter QC visualizations ready, fresh from the oven :cook:. Please check the {len(file_list)} visualizations saved at {GRAPH_EXPORT_PATH} prior to publication. :eco-counter:"
+        
+        send_msg_with_images(client, file_list, msg, "slack_prj_permanent_sensors")
     
     @task()
     def get_years(ds=None):
@@ -235,6 +258,7 @@ def ecocounter_open_data_dag():
         reminder_message() >>
         check_anomalous_ranges >>
         check_previous_years >>
+        check_data_spikes() >>
         wait_till_10th >> [
             insert_and_download_data.expand(yr = yrs),
             output_readme()
