@@ -142,8 +142,16 @@ def ecocounter_open_data_dag():
  
         file_list = create_data_spike_graphs(conn_id="ecocounter_bot", outpath=GRAPH_EXPORT_PATH)
 
-        msg=f":eco-counter: Ecocounter QC visualizations ready, fresh from the oven :cook:. Please check the {len(file_list)} visualizations saved at {GRAPH_EXPORT_PATH} prior to publication. :eco-counter:"
-        
+        # Identify owners
+        slack_ids = Variable.get("slack_member_id", deserialize_json=True)
+        owners = context.get('dag').owner.split(',')
+        list_names = " ".join([slack_ids.get(name, name) for name in owners])
+
+        msg = (
+            f":eco-counter: Ecocounter QC visualizations ready, fresh from the oven :cook:.\n" 
+            f"Please check the {len(file_list)} visualizations saved at {GRAPH_EXPORT_PATH} prior to publication. :eco-counter:\n" 
+            f"*Owner(s):* {list_names}"
+        )
         send_msg_with_images(client, file_list, msg, CHANNEL_ID)
     
     @task()

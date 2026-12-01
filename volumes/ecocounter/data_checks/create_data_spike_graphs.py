@@ -233,6 +233,7 @@ def create_data_spike_graphs(conn_id, outpath):
 
         ax.set_ylabel("Daily Volume")
         ax.set_xlabel("Date")
+        ax.set_xlim(start_date, end_date)
 
         fig.autofmt_xdate()
 
