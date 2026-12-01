@@ -51,7 +51,7 @@ SELECT
 	string_agg(
 		CASE
 			WHEN source_table = '15m_counts'
-			THEN format('`WHERE site_id=%s AND datetime_bin <@ daterange(%s, %s)`', site_id, min_datetime::date, max_datetime::date)
+			THEN format('`WHERE site_id=%s AND datetime_bin::date <@ daterange(%L, %L)`', site_id, min_datetime::date, max_datetime::date)
 		END,
     	E'\n'
 	)
@@ -62,7 +62,7 @@ SELECT
 	string_agg(
 		CASE
 			WHEN source_table = 'daily_counts'
-			THEN format('`WHERE site_id=%s AND dt <@ daterange('%s', %s)`', site_id, min_datetime::date, max_datetime::date)
+			THEN format('`WHERE site_id=%s AND dt <@ daterange(%L, %L)`', site_id, min_datetime::date, max_datetime::date)
 		END,
     	E'\n'
 	)
