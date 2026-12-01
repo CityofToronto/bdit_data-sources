@@ -462,6 +462,7 @@ def insert_data(output_table, insert_column, return_json, schema_name, conn_id, 
     is_partitioned : Boolean
         Whether we want to have the table be partitioned (true) or neither audited nor partitioned(false)
     """
+    status=True
     rows = []
     features = return_json['features']
     fields = return_json['fields']
@@ -500,8 +501,14 @@ def insert_data(output_table, insert_column, return_json, schema_name, conn_id, 
     
     with conn_id.get_conn() as con:
         with con.cursor() as cur:
-            cur.executemany(insert, rows)
+            try:
+                cur.executemany(insert, rows)
+            except Exception as e:
+                status = 'Failed to insert into `{}`\n{}'.format(output_table, e)
+                return status
+                
     LOGGER.info('Successfully inserted %d records into %s', len(rows), output_table)
+    return status
 
 def update_table(output_table, insert_column, excluded_column, primary_key, schema_name, conn_id):
     """
@@ -567,12 +574,12 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
                                                               excl_cols = excluded_column,
                                                               date = sql.Identifier(date)))
                     LOGGER.info('Updated table %s', output_table)
-                except Exception:
+                except Exception as e:
                     # pass exception to function
                     LOGGER.exception("Failed to UPSERT")
                     # rollback the previous transaction before starting another
                     con.rollback()
-                    successful_execution = False
+                    successful_execution = 'Failed to upsert into `{}`\n{}'.format(output_table, e)
             
             # if table does not exist -> create a new one and add to audit list
             else:
@@ -589,12 +596,12 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
                     cur.execute(sql.SQL("SELECT {schema}.audit_table({schematable})").format(schema = sql.Identifier(schema_name), 
                                                                                             schematable = target_audit_table))
                     LOGGER.info('New table %s created and added to audit table list', output_table)
-                except Exception:
+                except Exception as e:
                     # pass exception to function
                     LOGGER.exception("Failed to create new table")
                     # rollback the previous transaction before starting another
                     con.rollback()
-                    successful_execution = False
+                    successful_execution = 'Failed to create new table `{}`\n{}'.format(output_table, e)
             
             # And then drop the temp table (if exists)
             cur.execute(sql.SQL("DROP TABLE IF EXISTS {schema_temp_table}").format(schema_temp_table = sql.Identifier(schema_name, temp_table_name)))
@@ -655,20 +662,23 @@ def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional
         insert_column = create_table(output_table, return_json, schema_name, cred)
     
     while keep_adding:
-        insert_data(output_table, insert_column, return_json, schema_name, cred, is_audited, is_partitioned)
+        status = insert_data(output_table, insert_column, return_json, schema_name, cred, is_audited, is_partitioned)
         record_count = len(return_json['features'])
         total += record_count
         keep_adding = find_limit(return_json) #checks if all records fetched
+        if status != True:
+            return status
         if keep_adding:
             #get next batch using offset (max_number)
             return_json = get_data(mapserver, layer_id, include_additional_feature,  max_number = total, record_max = record_count)
     LOGGER.info('%s records from [mapserver: %s, layerID: %d] have been inserted into %s', total, mapserver, layer_id, output_table)
     
     if is_audited:
-        try:
-            update_table(output_table, insert_column, excluded_column, primary_key, schema_name, cred)
-        except Exception as err:
-            LOGGER.exception("Unable to update table %s", err)
+        status = update_table(output_table, insert_column, excluded_column, primary_key, schema_name, cred)
+        if status != True:
+            return status
+    
+    return True
     
         
 @click.command()
