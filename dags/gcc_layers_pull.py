@@ -104,7 +104,7 @@ def create_gcc_puller_dag(dag_id, default_args, name, conn_id, aggs_to_trigger):
                 context = get_current_context()
                 context["table_name"] = layer[0]
                 #pull and insert layer
-                get_layer(
+                status = get_layer(
                     mapserver_n = layer[1].get("mapserver"),
                     layer_id = layer[1].get("layer_id"),
                     schema_name = layer[1].get("schema_name"),
@@ -113,6 +113,9 @@ def create_gcc_puller_dag(dag_id, default_args, name, conn_id, aggs_to_trigger):
                     primary_key = layer[1].get("pk"),
                     cred = PostgresHook(conn_id)
                 )
+                if status != True:
+                    context.get("task_instance").xcom_push(key="extra_msg", value=status)
+                    raise AirflowFailException(status)
 
             @task(map_index_template="{{ table_name }}")
             def compare_row_counts(conn_id, layer):
