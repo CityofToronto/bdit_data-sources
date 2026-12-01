@@ -21,7 +21,7 @@ WITH daily_flows AS (
 		SUM(calibrated_volume) AS daily_volume
 	FROM ecocounter.counts
 		WHERE datetime_bin >= now() - interval '2 months'
-	GROUP BY (1, flow_id)
+	GROUP BY (date_bin, flow_id)
 ),
 mean_flows AS (
 	SELECT
