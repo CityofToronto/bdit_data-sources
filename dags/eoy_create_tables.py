@@ -75,36 +75,36 @@ def eoy_create_table_dag():
 
         here_create_tables = SQLExecuteQueryOperator(
                         task_id='here_create_tables',
-                        sql="SELECT here.create_yearly_tables('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}')",
+                        sql="SELECT here.create_yearly_tables('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}'::text)",
                         conn_id='here_bot',
                         autocommit=True)
         here_path_create_tables = SQLExecuteQueryOperator(
                         task_id='here_path_create_tables',
-                        sql="SELECT here.create_yearly_tables_path('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}')",
+                        sql="SELECT here.create_yearly_tables_path('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}'::text)",
                         conn_id='here_bot',
                         autocommit=True)
         
         bt_create_tables = SQLExecuteQueryOperator(
                         task_id='bluetooth_create_tables',
-                        sql="SELECT bluetooth.create_obs_tables('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}')",
+                        sql="SELECT bluetooth.create_obs_tables('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}'::text)",
                         conn_id='bt_bot',
                         autocommit=True)
         
         congestion_create_table = SQLExecuteQueryOperator(
                         task_id='congestion_create_table',
-                        sql="SELECT congestion.create_yearly_tables('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}')",
+                        sql="SELECT congestion.create_yearly_tables('{{ ti.xcom_pull(task_ids='yr', key='return_value') }}'::text)",
                         conn_id='congestion_bot',
                         autocommit=True)
         
         ptc_op_hrs_create = SQLExecuteQueryOperator(
                         task_id='ptc_op_hrs_create',
-                        sql="SELECT ptc.create_annual_partition('open_data_operating_hours', '{{ ti.xcom_pull(task_ids='yr', key='return_value') }}')",
+                        sql="SELECT ptc.create_annual_partition('open_data_operating_hours', '{{ ti.xcom_pull(task_ids='yr', key='return_value') }}'::int)",
                         conn_id='ptc_bot',
                         autocommit=True)
         
         ptc_trips_create = SQLExecuteQueryOperator(
                         task_id='ptc_trips_create',
-                        sql="SELECT ptc.create_annual_partition('open_data_trips', '{{ ti.xcom_pull(task_ids='yr', key='return_value') }}')",
+                        sql="SELECT ptc.create_annual_partition('open_data_trips', '{{ ti.xcom_pull(task_ids='yr', key='return_value') }}'::int)",
                         conn_id='ptc_bot',
                         autocommit=True)
         
