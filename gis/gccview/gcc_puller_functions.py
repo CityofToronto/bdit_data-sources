@@ -461,6 +461,11 @@ def insert_data(output_table, insert_column, return_json, schema_name, conn_id, 
 
     is_partitioned : Boolean
         Whether we want to have the table be partitioned (true) or neither audited nor partitioned(false)
+    
+    Returns
+    --------
+    status : Text
+        whether any error had occured during INSERT process
     """
     status=True
     rows = []
@@ -537,12 +542,12 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
     
     Returns
     --------
-    successful_execution : Boolean
+    status : Text
         whether any error had occured during UPSERT process
     """
 
     # Boolean to return, whether any error had occured during UPSERT process
-    successful_execution = True
+    status = True
 
     # Name the temporary table '_table' as opposed to 'table' for now
     temp_table_name = '_' + output_table
@@ -579,7 +584,7 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
                     LOGGER.exception("Failed to UPSERT")
                     # rollback the previous transaction before starting another
                     con.rollback()
-                    successful_execution = 'Failed to upsert into `{}`\n{}'.format(output_table, e)
+                    status = 'Failed to upsert into `{}`\n{}'.format(output_table, e)
             
             # if table does not exist -> create a new one and add to audit list
             else:
@@ -601,11 +606,11 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
                     LOGGER.exception("Failed to create new table")
                     # rollback the previous transaction before starting another
                     con.rollback()
-                    successful_execution = 'Failed to create new table `{}`\n{}'.format(output_table, e)
+                    status = 'Failed to create new table `{}`\n{}'.format(output_table, e)
             
             # And then drop the temp table (if exists)
             cur.execute(sql.SQL("DROP TABLE IF EXISTS {schema_temp_table}").format(schema_temp_table = sql.Identifier(schema_name, temp_table_name)))
-    return successful_execution
+    return status
 #-------------------------------------------------------------------------------------------------------
 # base main function, also compatible with Airflow
 def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional_feature, cred = None, con = None, primary_key = None, is_partitioned = True):
