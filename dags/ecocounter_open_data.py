@@ -40,13 +40,6 @@ DOC_MD = get_readme_docmd(README_PATH, DAG_NAME)
 EXPORT_PATH = '/home/airflow/open_data/permanent-bike-counters' #'/data/open_data/permanent-bike-counters'
 GRAPH_EXPORT_PATH = '/home/airflow/open_data/ecocounter_temp' # path to place + retrieve graphs
 
-# We will wipe this folder every month rather than have it balloon
-for filename in os.listdir(GRAPH_EXPORT_PATH):
-    filepath = os.path.join(GRAPH_EXPORT_PATH, filename)
-
-    if os.path.isfile(filepath):
-        os.remove(filepath)
-
 BASH_ENV = {
     'HOST': '{{ conn.ecocounter_bot.host }}',
     'LOGIN': '{{ conn.ecocounter_bot.login }}',
@@ -63,7 +56,7 @@ default_args = {
     'email_on_success': False,
     'retries': 0,
     'retry_delay': timedelta(minutes=5),
-    'on_failure_callback': partial(task_fail_slack_alert, use_proxy = False),
+    'on_failure_callback': partial(task_fail_slack_alert, use_proxy = True),
 }
 
 @dag(
@@ -139,6 +132,13 @@ def ecocounter_open_data_dag():
         CHANNEL_ID = Variable.get(
                 "slack_channels", deserialize_json=True
             ).get("prj_permanent_sensors")
+
+        # Prepare directory
+        for filename in os.listdir(GRAPH_EXPORT_PATH):
+            filepath = os.path.join(GRAPH_EXPORT_PATH, filename)
+
+            if os.path.isfile(filepath):
+                os.remove(filepath)
  
         file_list = create_data_spike_graphs(conn_id="ecocounter_bot", outpath=GRAPH_EXPORT_PATH)
 
