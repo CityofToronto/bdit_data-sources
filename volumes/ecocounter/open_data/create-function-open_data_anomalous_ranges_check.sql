@@ -9,15 +9,24 @@ VOLATILE
 
 AS $BODY$
 
-WITH anomalous_counts AS(
+WITH anomalous_sites AS (
+	SELECT 
+		COALESCE(ar.site_id, f.site_id) AS site_id,
+		ar.time_range
+		FROM ecocounter.anomalous_ranges AS ar
+		LEFT JOIN ecocounter.flows_unfiltered AS f 
+		USING (flow_id)
+		WHERE ar.problem_level = 'do-not-use'
+	),
+	anomalous_counts AS(
 	SELECT ar.site_id, 
 		MIN(od.datetime_bin) AS min_datetime, 
 		MAX(od.datetime_bin) AS max_datetime,
 		'15m_counts' AS source_table
 		FROM ecocounter.open_data_15min_counts AS od
-	JOIN ecocounter.anomalous_ranges AS ar
+	JOIN anomalous_sites AS ar
 		ON od.site_id = ar.site_id
-   		AND tsrange(od.datetime_bin, od.datetime_bin::date + 1) && ar.time_range
+   		AND tsrange(od.datetime_bin, od.datetime_bin::date + INTERVAL '1 minutes') && ar.time_range
 	---only sites with appropriate problem_level
 	WHERE ar.problem_level = 'do-not-use'
 	---when flow_id is null, the whole site is in an anomalous range
@@ -29,7 +38,7 @@ WITH anomalous_counts AS(
 		MAX(od.dt) AS max_datetime,
 		'daily_counts' AS source_table
 		FROM ecocounter.open_data_daily_counts AS od
-	JOIN ecocounter.anomalous_ranges AS ar
+	JOIN anomalous_sites AS ar
 		ON od.site_id = ar.site_id
    		AND tsrange(od.dt::date, od.dt::date + 1) && tsrange(
 		    lower(ar.time_range)::date,
