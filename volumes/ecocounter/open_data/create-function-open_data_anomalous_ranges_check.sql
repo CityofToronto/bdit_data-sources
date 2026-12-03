@@ -17,7 +17,7 @@ WITH anomalous_counts AS(
 		FROM ecocounter.open_data_15min_counts AS od
 	JOIN ecocounter.anomalous_ranges AS ar
 		ON od.site_id = ar.site_id
-   		AND od.datetime_bin <@ ar.time_range
+   		AND tsrange(od.datetime_bin, od.datetime_bin::date + 1) && ar.time_range
 	---only sites with appropriate problem_level
 	WHERE ar.problem_level = 'do-not-use'
 	---when flow_id is null, the whole site is in an anomalous range
@@ -31,7 +31,7 @@ WITH anomalous_counts AS(
 		FROM ecocounter.open_data_daily_counts AS od
 	JOIN ecocounter.anomalous_ranges AS ar
 		ON od.site_id = ar.site_id
-   		AND od.dt <@ daterange(
+   		AND tsrange(od.dt::date, od.dt::date + 1) && tsrange(
 		    lower(ar.time_range)::date,
 		    upper(ar.time_range)::date)
 	WHERE ar.problem_level = 'do-not-use'
@@ -79,7 +79,7 @@ ALTER FUNCTION ecocounter.open_data_anomalous_ranges_check() OWNER TO ecocounter
 
 GRANT EXECUTE ON FUNCTION ecocounter.open_data_anomalous_ranges_check() TO ecocounter_admins;
 GRANT EXECUTE ON FUNCTION ecocounter.open_data_anomalous_ranges_check() TO ecocounter_bot;
-REVOKE EXECUTE ON FUNCTION ecocounter.open_data_anomalous_ranges_check() FROM bdit_humans;
+GRANT EXECUTE ON FUNCTION ecocounter.identify_data_spikes() TO bdit_humans;
 
 COMMENT ON FUNCTION ecocounter.open_data_anomalous_ranges_check() IS
 'Function which compares `ecocounter.anomalous_ranges` against `ecocounter.open_data_15min_counts` and `ecocounter.open_data_daily_counts`. '
