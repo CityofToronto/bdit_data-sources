@@ -48,6 +48,12 @@ SELECT
 		AND ABS(mean_volume - daily_volume) >= 100
 	--- Zero volumes are for zero volumes (let's make it exclusive to the second table)
 		AND daily_volume > 0
+	--- Exclude rainy days
+		AND date_bin NOT IN (
+			SELECT dt 
+			FROM weather.historical_daily_city 
+			WHERE total_precip > 0	
+		)
 --- 0 volumes
 UNION ALL
 	SELECT 
