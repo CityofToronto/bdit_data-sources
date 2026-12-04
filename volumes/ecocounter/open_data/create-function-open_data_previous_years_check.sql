@@ -23,6 +23,7 @@ grouped_summary AS (
 	    COUNT(DISTINCT(la.row_data ->> 'site_id')) AS n_instances,
         --- first active is a reliable start date (not representitive of every effected year)
 		ARRAY_AGG(DISTINCT(EXTRACT(YEAR FROM s.first_active)::integer)) AS effected_years,
+		ARRAY_AGG(event_id) AS event_ids,
 		la.table_name
 	FROM recent_actions AS la
 	JOIN ecocounter.sites AS s
@@ -39,6 +40,7 @@ UNION ALL
 	SELECT 
 	    COUNT(DISTINCT(row_data ->> 'flow_id')) AS n_instances,
 		ARRAY_AGG(DISTINCT(EXTRACT(YEAR FROM lower((row_data ->> 'date_range')::daterange))::int)) AS effected_years,
+		ARRAY_AGG(event_id) AS event_ids,
 		table_name
 	FROM recent_actions
 	WHERE 
@@ -53,6 +55,7 @@ UNION ALL
 	SELECT 
 		COUNT(DISTINCT(row_data ->> 'site_id')) AS n_instances,
 		ARRAY_AGG(DISTINCT(EXTRACT(YEAR FROM lower((row_data ->> 'time_range')::daterange))::int)) AS effected_years,
+		ARRAY_AGG(event_id) AS event_ids,		
 		table_name
 	FROM recent_actions
 	WHERE 
@@ -69,9 +72,10 @@ SELECT
 	END AS error_msg_flag,
 
 		
-	'WARNING: Changes were detected which could effect data from previous years. You may need to run the `ecocounter_open_data` dag for a previous year' || E'\n\n'||
+	'WARNING: Changes were detected which could effect data from previous years. Review these actions and consider running the `ecocounter_open_data` dag for a previous year' || E'\n\n'||
 	STRING_AGG(
 	FORMAT('%s instances were detected in `%s`. The earliest changes occur in %s', n_instances, table_name, effected_years),
+	FORMAT('`SELECT * FROM ecocoounter.logged_actions WHERE event_id IN %s`', event_ids),
 	E'\n'
 
 )
