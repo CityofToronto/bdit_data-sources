@@ -65,23 +65,25 @@ UNION ALL
 	GROUP BY table_name
 )
 SELECT
-	CASE
+    CASE
         WHEN EXISTS (SELECT 1 FROM grouped_summary)
-        THEN False
-        ELSE True
-	END AS error_msg_flag,
+        THEN FALSE
+        ELSE TRUE
+    END AS error_msg_flag,
 
-		
-	'WARNING: Changes were detected which could effect data from previous years. Review these actions and consider running the `ecocounter_open_data` dag for a previous year' || E'\n\n'||
-	STRING_AGG(
-	FORMAT('%s instances were detected in `%s`. The earliest changes occur in %s', n_instances, table_name, effected_years),
-	FORMAT('`SELECT * FROM ecocoounter.logged_actions WHERE event_id IN %s`', event_ids),
-	E'\n'
-
-)
-
-	AS error_msg
-	
+    'WARNING: Changes were detected which could affect data from previous years. Review these actions and consider running the ecocounter_open_data dag for a previous year.'
+    || E'\n\n' ||
+    STRING_AGG(
+        FORMAT(
+            '%s instances were detected in %s. The earliest changes occur in %s%sSELECT * FROM ecocounter.logged_actions WHERE event_id IN (%s)',
+            n_instances,
+            table_name,
+            effected_years,
+            E'\n',
+            event_ids
+        ),
+        E'\n\n'
+    ) AS error_msg
 FROM grouped_summary
 
 $BODY$;
