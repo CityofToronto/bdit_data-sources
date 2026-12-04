@@ -17,7 +17,7 @@ FROM
     here.ta_path_hm
 WHERE
     tx >= '2023-12-13'
-UNION
+UNION ALL
 SELECT
     link_dir,
     dt,
