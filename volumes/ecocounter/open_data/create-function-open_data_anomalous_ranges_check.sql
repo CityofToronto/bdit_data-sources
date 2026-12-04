@@ -12,10 +12,17 @@ AS $BODY$
 WITH anomalous_sites AS (
 	SELECT 
 		COALESCE(ar.site_id, f.site_id) AS site_id,
+		CASE 
+			WHEN s.bidirectional THEN f.flow_direction
+			WHEN s.bidirectional IS FALSE THEN f.direction_main
+			ELSE NULL
+			END AS direction,
 		ar.time_range
 		FROM ecocounter.anomalous_ranges AS ar
 		LEFT JOIN ecocounter.flows_unfiltered AS f 
 		USING (flow_id)
+		LEFT JOIN ecocounter.sites_unfiltered AS s  
+		ON s.site_id = f.site_id
 		WHERE ar.problem_level = 'do-not-use'
 	),
 	anomalous_counts AS(
@@ -26,11 +33,12 @@ WITH anomalous_sites AS (
 		FROM ecocounter.open_data_15min_counts AS od
 	JOIN anomalous_sites AS ar
 		ON od.site_id = ar.site_id
-   		AND tsrange(od.datetime_bin, od.datetime_bin::date + INTERVAL '1 minutes') && ar.time_range
-	---only sites with appropriate problem_level
-	WHERE ar.problem_level = 'do-not-use'
-	---when flow_id is null, the whole site is in an anomalous range
-	AND flow_id IS NULL
+		--- we only join on direction when the flow is identified, otherwise we use the whole site
+		 AND (
+        	ar.direction IS NULL
+     		OR od.direction = ar.direction
+     		)
+   		AND tsrange(od.datetime_bin, od.datetime_bin + INTERVAL '15 minutes') && ar.time_range
 	GROUP BY ar.site_id
 	UNION ALL
 	SELECT ar.site_id, 
@@ -40,10 +48,11 @@ WITH anomalous_sites AS (
 		FROM ecocounter.open_data_daily_counts AS od
 	JOIN anomalous_sites AS ar
 		ON od.site_id = ar.site_id
-   		AND tsrange(od.dt::date, od.dt::date + 1) && tsrange(
-		    lower(ar.time_range)::date,
-		    upper(ar.time_range)::date)
-	WHERE ar.problem_level = 'do-not-use'
+		 AND (
+        	ar.direction IS NULL
+     		OR od.direction = ar.direction
+     		)
+   		AND tsrange(od.dt, od.dt + 1) && time_range
 	AND flow_id IS NULL
 	GROUP BY ar.site_id
 	)
