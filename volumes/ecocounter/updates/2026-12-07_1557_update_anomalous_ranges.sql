@@ -22,13 +22,14 @@ VALUES
 
 --- Remove existing range for a site
 DELETE FROM ecocounter.anomalous_ranges
-    WHERE uid = 97;
+WHERE uid = 97;
 
 INSERT INTO ecocounter.anomalous_ranges (
     flow_id, site_id, time_range, notes, investigation_level, problem_level
 )
 VALUES
-(   353341330,
+(
+    353341330,
     300028395,
     tsrange('2025-12-28 15:30:00'::timestamp, '2025-12-28 19:45:00'::timestamp, '[]'),
     'implausibly high numbers',
@@ -49,10 +50,10 @@ USING (
 WHERE
     od.site_id = ar.site_id
     AND od.dt::date <@ daterange(
-				lower(ar.time_range)::date,
-			    upper(ar.time_range)::date,
-			    '[]'
-	);
+        lower(ar.time_range)::date,
+        upper(ar.time_range)::date,
+        '[]'
+    );
 
 DELETE FROM ecocounter.open_data_15min_counts AS od
 USING (
@@ -63,9 +64,9 @@ USING (
 ) AS ar
 WHERE
     od.site_id = ar.site_id
-    AND od.datetime_bin::date  <@ daterange(
-				lower(ar.time_range)::date,
-			    upper(ar.time_range)::date,
-			    '[]'
-	);
+    AND od.datetime_bin::date <@ daterange(
+        lower(ar.time_range)::date,
+        upper(ar.time_range)::date,
+        '[]'
+    );
 
