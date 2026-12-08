@@ -20,7 +20,7 @@ VALUES
     'do-not-use'
 );
 
---- Remove existing range for a site
+--- Remove existing range for flow_id = 353341332
 DELETE FROM ecocounter.anomalous_ranges
 WHERE uid = 97;
 
@@ -39,34 +39,16 @@ VALUES
 
 --- Deletions
 ---- We do not publish partial days, so I am removing the entire day
----- As both direcitons are being removed, we are ok to remove at the site level
-DELETE FROM ecocounter.open_data_daily_counts AS od
-USING (
-    SELECT * FROM ecocounter.anomalous_ranges
-    WHERE
-        flow_id = 353341330
-        AND problem_level = 'do-not-use'
-) AS ar
+DELETE FROM dboucau.open_data_daily_counts AS od
 WHERE
-    od.site_id = ar.site_id
-    AND od.dt::date <@ daterange(
-        lower(ar.time_range)::date,
-        upper(ar.time_range)::date,
-        '[]'
-    );
+    od.site_id = 300028395
+    AND direction = 'Northbound'
+    AND od.dt = '2025-12-28'::date;
 
-DELETE FROM ecocounter.open_data_15min_counts AS od
-USING (
-    SELECT * FROM ecocounter.anomalous_ranges
-    WHERE
-        flow_id = 353341330
-        AND problem_level = 'do-not-use'
-) AS ar
+
+DELETE FROM dboucau.open_data_15min_counts AS od
 WHERE
-    od.site_id = ar.site_id
-    AND od.datetime_bin::date <@ daterange(
-        lower(ar.time_range)::date,
-        upper(ar.time_range)::date,
-        '[]'
-    );
+    od.site_id = 300028395
+    AND direction = 'Northbound'
+    AND od.datetime_bin::date = '2025-12-28'::date;
 
