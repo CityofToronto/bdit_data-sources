@@ -106,7 +106,7 @@ BEGIN
         UPDATE _results SET lev_sum = int1_result.lev_sum + int2_result.lev_sum;
     
     --interxn_and_offset
-    ELSIF (clean_bylaws.metres_btwn1 IS NULL) <> (clean_bylaws.metres_btwn2 IS NULL)
+    ELSIF TRIM(clean_bylaws.btwn1) = TRIM(clean_bylaws.btwn2)
         THEN
         RAISE NOTICE 'Using interxn_and_offset case.';
         INSERT INTO _results(int_start, geo_id, lf_name, line_geom, section, oid1_geom, oid1_geom_translated, objectid, fcode, fcode_desc, lev_sum)
