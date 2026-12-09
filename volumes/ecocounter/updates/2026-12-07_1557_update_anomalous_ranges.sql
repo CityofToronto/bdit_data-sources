@@ -1,7 +1,7 @@
 --- new anomalous ranges prior to 12-2026 open-data publication (see issue 1557)
 
 --- The new ranges
-INSERT INTO dboucau.anomalous_ranges (
+INSERT INTO ecocounter.anomalous_ranges (
     site_id, time_range, notes, investigation_level, problem_level
 )
 VALUES
@@ -39,14 +39,14 @@ VALUES
 
 --- Deletions
 ---- We do not publish partial days, so I am removing the entire day
-DELETE FROM dboucau.open_data_daily_counts AS od
+DELETE FROM ecocounter.open_data_daily_counts AS od
 WHERE
     od.site_id = 300028395
     AND direction = 'Northbound'
     AND od.dt = '2025-12-28'::date;
 
 
-DELETE FROM dboucau.open_data_15min_counts AS od
+DELETE FROM ecocounter.open_data_15min_counts AS od
 WHERE
     od.site_id = 300028395
     AND direction = 'Northbound'
