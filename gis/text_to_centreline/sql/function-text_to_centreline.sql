@@ -106,13 +106,13 @@ BEGIN
         UPDATE _results SET lev_sum = int1_result.lev_sum + int2_result.lev_sum;
     
     --interxn_and_offset
-    ELSIF clean_bylaws.btwn1 = clean_bylaws.btwn2
+    ELSIF TRIM(clean_bylaws.btwn1) = TRIM(clean_bylaws.btwn2)
         THEN
         RAISE NOTICE 'Using interxn_and_offset case.';
         INSERT INTO _results(int_start, geo_id, lf_name, line_geom, section, oid1_geom, oid1_geom_translated, objectid, fcode, fcode_desc, lev_sum)
         SELECT case1.int1, case1.geo_id, case1.lf_name, case1.line_geom, case1.section, 
         case1.oid1_geom, case1.oid1_geom_translated, case1.objectid, case1.fcode, case1.fcode_desc, case1.lev_sum
-        FROM gis._centreline_case1(clean_bylaws.highway2, clean_bylaws.btwn2, clean_bylaws.direction_btwn2, clean_bylaws.metres_btwn2) case1;
+        FROM gis._centreline_case1(clean_bylaws.highway2, COALESCE(clean_bylaws.btwn1, clean_bylaws.btwn2), COALESCE(clean_bylaws.direction_btwn1, clean_bylaws.direction_btwn2), COALESCE(clean_bylaws.metres_btwn1, clean_bylaws.metres_btwn2)) case1;
     
     --interxns_and_offsets
     ELSE 

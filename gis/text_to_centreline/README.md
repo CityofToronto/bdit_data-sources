@@ -93,7 +93,7 @@ This function can handle text descriptions of four different categories, all of 
 |------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | entire   length                                      | Entire length                                                                                                                                 | gis.text_to_centreline(1, 'Richland Crescent', 'Entire   Length', NULL)                                                                                        |
 | normal   (two intersections without any offset)      | [intersection1 street] and   [intersection2 street]                                                                                           | gis.text_to_centreline(2, 'Foxridge Drive', 'Birchmount Road and Kennedy Road', NULL)                                                                          |
-| case   1 (one intersection and one offset)           | [intersection1 street] and a   point [xx] meters [cardinal direction ie North]                                                                | gis.text_to_centreline(3, 'Ravenwood   Place', 'Ferris Road   and a point 64.11 metres southwest', NULL)                                                       |
+| case   1 (one intersection and one offset)           | [intersection1 street] and a   point [xx] meters [cardinal direction ie North]                                                                | gis.text_to_centreline(3, 'Ravenwood   Place', 'Ferris Road   and a point 64.11 metres southwest of Ferris Road', NULL)                                                       |
 | case   2 (two intersections and at least one offset) | A point [xx] meters [cardinal   direction] of [intersection1 street] and a point [xx] meters [cardinal   direction] of [intersection2 street] | gis.text_to_centreline(4, 'Brimorton Drive', 'A point 101   metres west of Amberjack Boulevard and a point 103 metres east of Dolly   Varden Boulevard', NULL) |
 
 #### Outputs
@@ -113,7 +113,7 @@ SELECT * FROM gis.text_to_centreline
 (2958, 'Placentia Boulevard', 'Kenhatch Boulevard and Sandhurst Circle', NULL);
 
 SELECT * FROM gis.text_to_centreline
-(NULL, 'Druid Court', 'Ferris Road and a point 78.19 metres north', NULL) ;
+(NULL, 'Druid Court', 'Ferris Road and a point 78.19 metres north of Ferris Road', NULL) ;
 ```
 
 ### Function text_to_centreline_geom
@@ -231,7 +231,7 @@ There are some records that start and/or end at locations that are a certain amo
 
 The point is located on the street in the `highway` column a certain number of metres away from the intersection identified in `btwn1`.
 
-Example: `highway` = "Billingham Rd" `btwn` = "Dundas St and a point 100 metres north"
+Example: `highway` = "Billingham Rd" `btwn` = "Dundas St and a point 100 metres north of Dundas St"
 
 These records can be filtered with the WHERE clause: `btwn2 LIKE '%point%'`
 
@@ -259,7 +259,7 @@ x) Return every single rows from the temp table with columns that we need.
 
 For example,
 ```sql
-SELECT * FROM gis.text_to_centreline(6440, 'Ravenwood Place', 'Ferris Road and a point 64.11 metres southwest', NULL)
+SELECT * FROM gis.text_to_centreline(6440, 'Ravenwood Place', 'Ferris Road and a point 64.11 metres southwest of Ferris Road', NULL)
 ```
 and the result looks like this
 
