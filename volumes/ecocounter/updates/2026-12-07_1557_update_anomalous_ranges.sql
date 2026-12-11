@@ -63,3 +63,15 @@ DELETE FROM ecocounter.open_data_15min_counts AS od
 WHERE
     od.site_id = 300028462
 AND od.datetime_bin::date >= '2026-11-17'::date;
+
+-- NEW DELETIONS (missed in previous PR)
+
+DELETE FROM ecocounter.open_data_daily_counts AS od
+WHERE
+    od.site_id = 300028595
+AND od.dt >= '2026-08-31'::date;
+
+DELETE FROM ecocounter.open_data_15min_counts AS od
+WHERE
+    od.site_id = 300028595
+AND od.datetime_bin::date >= '2026-08-31'::date;
