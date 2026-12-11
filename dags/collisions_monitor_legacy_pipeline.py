@@ -91,7 +91,7 @@ def collisions_monitor_legacy_pipeline():
             record_count
         )
         SELECT
-            %(logical_date)s as snapshot_date,
+            %(dag_interval_end)s as snapshot_date,
             current_timestamp as snapshot_ts,
             %(dagrun_runtype)s as run_type,
             coalesce(src, 'unk') as record_src,
@@ -106,7 +106,7 @@ def collisions_monitor_legacy_pipeline():
         ;
         """,
         parameters={
-            "logical_date": "{{ ds }}", 
+            "dag_interval_end": "{{ data_interval_end }}", 
             "dagrun_runtype": "{{ dag_run.run_type.value }}"}
     )
 
