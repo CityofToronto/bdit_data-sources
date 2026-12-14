@@ -78,6 +78,7 @@ def collisions_monitor_legacy_pipeline():
     insert_new_tracking_record = SQLExecuteQueryOperator(
         # inserts a new record into the tracking table, 
         # with run_type as 'scheduled' or 'manual' depending on the dag run's run type
+        # updates snapshot_ts and record_count if snapshot_date, run_type, record_src are the same
         #### using built-in Airflow context variable, because the operator has templated fields like parameters
 
         task_id="insert_new_tracking_record",
@@ -193,7 +194,7 @@ def collisions_monitor_legacy_pipeline():
         # status logic
         if crc_result < 100 or tps_result < 100 or unk_result > 0:
             status = ":red_circle: Warning!"
-        elif crc_result < 1000 or tps_result < 300:
+        elif crc_result < 1000 or tps_result < 500:
             status = ":large_yellow_circle: Check!"
         else:
             status = ":large_green_circle: Pass!"
