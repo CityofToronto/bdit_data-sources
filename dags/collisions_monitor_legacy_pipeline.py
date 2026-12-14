@@ -1,7 +1,8 @@
 r"""
-### (Weekly) Collisions Legacy Pipeline Monitoring DAG
+### Monthly Collisions Legacy Pipeline Monitoring DAG
 Collisions legacy pipeline is old and fails sometimes. This DAG monitors the collisions.events table to see if any records were added as expected.
 Slack messages are sent to report change in number of records by source (CRC or TPS or Unknown).
+This DAG runs at 7:30 AM on the second Friday of every month, to ensure it captures updates from CRC and TPS. 
 
 """
 
