@@ -144,7 +144,7 @@ def ecocounter_open_data_dag():
 
         msg=f":eco-counter: Ecocounter QC visualizations ready, fresh from the oven :cook:. Please check the {len(file_list)} visualizations saved at {GRAPH_EXPORT_PATH} prior to publication. :eco-counter:"
         
-        send_msg_with_images(client, file_list, msg, "slack_prj_permanent_sensors")
+        send_msg_with_images(client, file_list, msg, "prj_permanent_sensors")
     
     @task()
     def get_years(ds=None):
