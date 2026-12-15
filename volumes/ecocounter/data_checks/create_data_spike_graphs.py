@@ -40,6 +40,18 @@ def create_data_spike_graphs(conn_id, outpath):
 
     """
 
+    anomalous_query = """
+        SELECT *, 
+            lower(time_range) AS start_date,
+            upper(time_range) AS end_date
+        FROM ecocounter.anomalous_ranges
+        WHERE site_id = {site_id_}
+        AND problem_level = 'do-not-use'
+        AND (UPPER(time_range) >= now() - interval '2 months'
+            OR upper_inf(time_range))
+    """
+
+
     colourscheme = [
         '#2E91E5', '#E15F99', '#1CA71C', '#FB0D0D',
         '#DA16FF', '#222A2A', '#B68100', '#750D86',
@@ -65,6 +77,11 @@ def create_data_spike_graphs(conn_id, outpath):
 
         daily_flow_counts = pd.read_sql(
             counts_query.format(site_id_=int(site_id)),
+            con=engine
+        )
+
+        anomalous_ranges = pd.read_sql(
+            anomalous_query.format(site_id_=int(site_id)),
             con=engine
         )
 
@@ -105,6 +122,12 @@ def create_data_spike_graphs(conn_id, outpath):
                 .sort_values('date_bin')
             )
 
+           temp_anomalous_ranges = (
+                anomalous_ranges[
+                    anomalous_ranges.flow_id == flow_id
+                ]
+            )
+
             # Re-index for consistent x-axis + date gaps
             end_date = pd.Timestamp.now().normalize()
             start_date = end_date - pd.DateOffset(months=2)
@@ -127,6 +150,10 @@ def create_data_spike_graphs(conn_id, outpath):
             label = (
                 f"{flow_direction} : {int(flow_id)} "
                 f"({mode_counted}) ({flow_type})"
+            )
+
+            anomalous_label = (
+                f"flow_id : {int(flow_id)} (anomalous range) "
             )
 
             # Main line
@@ -183,6 +210,47 @@ def create_data_spike_graphs(conn_id, outpath):
             )
 
             i += 1
+
+            #anomalous_ranges
+            for _, row in temp_anomalous_ranges.iterrows():
+
+                start = row['start_date']
+                end = row['end_date']
+
+                if pd.isna(end):
+                    end = temp_volumes['date_bin'].max()
+
+                ax.axvspan(
+                start,
+                end,
+                color=colour,
+                alpha=0.2,
+                label=anomalous_label
+
+            )
+
+        full_site_ranges = anomalous_ranges[anomalous_ranges.flow_id.isna()]
+
+        for _, row in full_site_ranges.iterrows():
+
+            anomalous_label = (
+                f"site_id : {int(flow_id)} (anomalous range) "
+            )
+
+
+            start = row['start_date']
+            end = row['end_date']
+
+            if pd.isna(end):
+                end = temp_volumes['date_bin'].max()
+
+            ax.axvspan(
+                start,
+                end,
+                color=colour,
+                alpha=0.2,
+                label=anomalous_label
+            )
 
         # Custom legend entries for anomaly markers
         custom_handles = [
