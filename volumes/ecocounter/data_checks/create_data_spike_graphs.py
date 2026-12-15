@@ -231,10 +231,12 @@ def create_data_spike_graphs(conn_id, outpath):
 
         full_site_ranges = anomalous_ranges[anomalous_ranges.flow_id.isna()]
 
-        for _, row in full_site_ranges.iterrows():
+        anomalous_trigger = True
 
+        for _, row in full_site_ranges.iterrows():
+            
             anomalous_label = (
-                f"site_id : {int(flow_id)} (anomalous range) "
+                f"site_id : {int(site_id)} (anomalous range) "
             )
 
 
@@ -244,13 +246,25 @@ def create_data_spike_graphs(conn_id, outpath):
             if pd.isna(end):
                 end = temp_volumes['date_bin'].max()
 
-            ax.axvspan(
-                start,
-                end,
-                color=colour,
-                alpha=0.2,
-                label=anomalous_label
-            )
+            if anomalous_trigger:
+                ax.axvspan(
+                    start,
+                    end,
+                    color='black',
+                    alpha=0.2,
+                    label=anomalous_label
+                )
+
+                anomalous_trigger = False
+
+            else:
+
+                ax.axvspan(
+                    start,
+                    end,
+                    color='black',
+                    alpha=0.2,
+                )
 
         # Custom legend entries for anomaly markers
         custom_handles = [
