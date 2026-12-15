@@ -81,13 +81,13 @@ These two tables are useful for debugging:
 
 - `open_data.ksi`
 
-The table containing the data last sent to Open Data. When a refresh is paused, this table contains the previously published data. If the failed check was for a deleted collisoin, the deleted collision_id will still appear here.
+The table containing the data last sent to Open Data. When a refresh is paused, this table contains the previously published data. If the failed check was for a deleted collision, the deleted collision_id will still appear here.
 
 - `open_data_staging.ksi`
 
 The staging table, refrehsed with the most up-to-date data. The above data checks run against this materialized view. 
 
-Compare the two tables to identify the discrepancy, then decide whether it is expected behaviour or an error that needs dixing.
+Compare the two tables to identify the discrepancy, then decide whether it is an expected change or an error that needs fixing.
 
 ### When a decision is finalized
 
