@@ -113,7 +113,6 @@ def create_data_spike_graphs(conn_id, outpath):
             mode_counted), mean_volume in grouped.items():
 
             colour = colours[i]
-            
 
             temp_volumes = (
                 daily_flow_counts[
@@ -122,7 +121,7 @@ def create_data_spike_graphs(conn_id, outpath):
                 .sort_values('date_bin')
             )
 
-           temp_anomalous_ranges = (
+            temp_anomalous_ranges = (
                 anomalous_ranges[
                     anomalous_ranges.flow_id == flow_id
                 ]
