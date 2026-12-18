@@ -26,3 +26,6 @@ ruff
 # testing
 pytest
 pytest-mock
+
+#Plotting
+matplotlib
