@@ -20,5 +20,6 @@ ORDER BY valid_range;
 ALTER VIEW here.street_valid_range_combined OWNER TO here_admins;
 
 GRANT SELECT ON TABLE here.street_valid_range_combined TO bdit_humans;
+GRANT SELECT ON TABLE here.street_valid_range_combined TO tt_request_bot;
 
 COMMENT ON VIEW here.street_valid_range_combined IS 'A combined streets valid range for ta_path and ta_path_hm. For use with here.ta_path_combined.';

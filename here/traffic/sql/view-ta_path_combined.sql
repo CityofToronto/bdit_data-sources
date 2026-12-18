@@ -38,3 +38,7 @@ WHERE
 ALTER TABLE here.ta_path_combined OWNER TO here_admins;
 
 GRANT SELECT ON TABLE here.ta_path_combined TO bdit_humans;
+GRANT SELECT ON TABLE here.ta_path_combined TO tt_request_bot;
+
+COMMENT ON VIEW here.ta_path_combined
+IS 'A view which unions ta_path (pre 2023-12-13) and ta_path_hm (on or after 2023-12-13). Use COALESCE(harmonic_mean, mean)';
