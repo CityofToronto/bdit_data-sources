@@ -5,8 +5,7 @@ SELECT
     link_dir,
     tx::date AS dt,
     tx,
-    mean,
-    harmonic_mean,
+    harmonic_mean AS mean,
     stddev,
     min_spd,
     max_spd,
@@ -23,7 +22,6 @@ SELECT
     dt,
     tx,
     mean,
-    NULL AS harmonic_mean,
     stddev,
     min_spd,
     max_spd,
@@ -41,4 +39,5 @@ GRANT SELECT ON TABLE here.ta_path_combined TO bdit_humans;
 GRANT SELECT ON TABLE here.ta_path_combined TO tt_request_bot;
 
 COMMENT ON VIEW here.ta_path_combined
-IS 'A view which unions ta_path (pre 2023-12-13) and ta_path_hm (on or after 2023-12-13). Use COALESCE(harmonic_mean, mean)';
+IS 'A view which unions ta_path (pre 2023-12-13) and ta_path_hm (on or after 2023-12-13).
+The column `mean` therefore refers to the arithmetic mean pre 2023-12-13 and the harmonic mean on or after 2023-12-13.';
