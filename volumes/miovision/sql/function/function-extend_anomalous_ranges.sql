@@ -5,7 +5,11 @@ WITH ranges_to_extend_backwards AS (
     SELECT
         ar.uid,
         ar.range_start,
-        COALESCE(MAX(v.datetime_bin), ar.range_start - '1 day'::interval) AS range_start_new
+        COALESCE(
+            --exclusive bound
+            MAX(v.datetime_bin) + interval '1 minute',
+            ar.range_start - '1 day'::interval
+        ) AS range_start_new
     FROM miovision_api.anomalous_ranges AS ar
     LEFT JOIN miovision_api.volumes AS v ON
         ar.intersection_uid = v.intersection_uid

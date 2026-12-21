@@ -33,7 +33,7 @@ BEGIN
                 ELSE c.classification
             END,
             ar.leg,
-            ar.range_start::date,
+            ar.range_start,
             (current_timestamp AT TIME ZONE 'EST5EDT')::date - ar.range_start::date AS num_days,
             ar.notes,
             SUM(v.volume) AS volume,
