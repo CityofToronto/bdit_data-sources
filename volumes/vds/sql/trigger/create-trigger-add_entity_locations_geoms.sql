@@ -21,7 +21,7 @@ COMMENT ON FUNCTION vds.add_entity_locations_geoms()
 IS 'After insert into vds.entity_locations, add missing geoms from lat/lon.';
 
 CREATE OR REPLACE TRIGGER add_entity_locations_geoms_vdsdata
-AFTER INSERT OR UPDATE
+BEFORE INSERT OR UPDATE
 ON vds.entity_locations
 FOR EACH ROW
 EXECUTE FUNCTION vds.add_entity_locations_geoms();
