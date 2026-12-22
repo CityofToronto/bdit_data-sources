@@ -164,7 +164,42 @@ def ksi_opan_data():
             conn_id="collisions_bot",
             do_xcom_push=True,
         )
-        return check_deleted_collision, check_missing_person, check_null_fatal_no, check_dup_collisions, check_dup_person, check_incorrect_fatalno, check_non_fatal
+        check_null_location = SQLExecuteQueryOperator(
+                    task_id="check_null_location",
+                    sql='''
+                        SELECT COUNT(*) = 0 AS _check, 
+                        'There are '|| count(*) ||'collisions with NULL lat or lon. '||
+                            '\n```'||ARRAY_TO_STRING(array_agg(collision_id), ', ')||'```' AS null_geom
+                        FROM (
+                        SELECT collision_id
+                        FROM open_data_staging.ksi
+                        WHERE ST_IsValid(ST_Makepoint(longitude, latitude)) is false) checks
+                            ''',
+                    conn_id="collisions_bot",
+                    do_xcom_push=True,
+        )
+
+        check_location_within_toronto = SQLExecuteQueryOperator(
+                    task_id="check_location_within_toronto",
+                    sql='''
+                        SELECT COUNT(*) = 0 AS _check, 
+                        'There are '|| count(*) ||' collisions with location outside of Toronto. '||
+                            '\n```'||ARRAY_TO_STRING(array_agg(collision_id), ', ')||'```' AS false_fatal 
+                        FROM (
+                        SELECT DISTINCT collision_id
+                        FROM open_data_staging.ksi
+                        LEFT JOIN gis.toronto_boundary on 
+                            ST_DWithin(
+                                ST_Transform(ST_SetSRID(ST_MakePoint(longitude, latitude), 4326), 2952),
+                                ST_Transform(geom, 2952),
+                                20
+                            )
+                        WHERE toronto_boundary.id IS NULL) checks;
+                            ''',
+                    conn_id="collisions_bot",
+                    do_xcom_push=True,
+        )
+        return check_deleted_collision, check_missing_person, check_null_fatal_no, check_dup_collisions, check_dup_person, check_incorrect_fatalno, check_non_fatal, check_null_location, check_location_within_toronto
     
     truncate_and_copy = SQLExecuteQueryOperator(
         sql='''
