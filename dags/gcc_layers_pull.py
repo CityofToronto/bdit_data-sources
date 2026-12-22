@@ -13,7 +13,7 @@ try:
     repo_path = os.path.abspath(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
     sys.path.insert(0, repo_path)
     from dags.dag_owners import owners
-    from bdit_dag_utils.utils.dag_functions import task_fail_slack_alert
+    from bdit_dag_utils.utils.dag_functions import task_fail_slack_alert, get_connection
     from gis.gccview.gcc_puller_functions import (
         get_layer, mapserver_name, get_src_row_count, get_dest_row_count
     )
@@ -111,7 +111,7 @@ def create_gcc_puller_dag(dag_id, default_args, name, conn_id, aggs_to_trigger):
                     is_audited = layer[1].get("is_audited"),
                     include_additional_feature = layer[1].get("include_additional_feature"),
                     primary_key = layer[1].get("pk"),
-                    cred = PostgresHook(conn_id)
+                    con = get_connection(conn_id=conn_id)
                 )
                 if status != True:
                     context.get("task_instance").xcom_push(key="extra_msg", value=status)
@@ -136,7 +136,7 @@ def create_gcc_puller_dag(dag_id, default_args, name, conn_id, aggs_to_trigger):
                         layer_id = layer_id,
                         include_additional_feature = include_additional_feature
                     )
-                conn = PostgresHook(conn_id)
+                conn = get_connection(conn_id=conn_id)
                 today = pendulum.today().to_date_string()
                 dest_count = get_dest_row_count(conn, schema, table_name, is_audited, today)
                 if src_count != dest_count:

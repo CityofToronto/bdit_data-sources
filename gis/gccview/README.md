@@ -1,10 +1,14 @@
 # GCCVIEW pipeline
-  * [Overview](#overview)
-  * [Where the layers are pulled](#where-the-layers-are-pulled)
-  * [Data Pipeline](#data-pipeline)
-  * [Adding new layers to GCC Puller DAG](#adding-new-layers-to-gcc-puller-dag)
-  * [Manually fetch layers](#manually-fetch-layers)
-  * [Manually fetch layers using Airflow DAG](#manually-fetch-layers-using-airflow-dag)
+- [GCCVIEW pipeline](#gccview-pipeline)
+  - [Overview](#overview)
+  - [Where the layers are pulled](#where-the-layers-are-pulled)
+    - [gis (on-prem)](#gis-on-prem)
+    - [gis\_core (bigdata)](#gis_core-bigdata)
+    - [gis (bigdata)](#gis-bigdata)
+  - [Data Pipeline](#data-pipeline)
+  - [Adding new layers to GCC Puller DAG](#adding-new-layers-to-gcc-puller-dag)
+  - [Manually fetch layers](#manually-fetch-layers)
+  - [Manually fetch layers using Airflow DAG](#manually-fetch-layers-using-airflow-dag)
 
 ## Overview
 
@@ -97,8 +101,28 @@ In the DAG file, the arguments for each layer are stored in dictionaries called 
 
 ## Adding new layers to GCC Puller DAG
 1. Identify the mapserver_n and layer_id for the layer you wish to add. You can find COT transportation layers here: https://insideto-gis.toronto.ca/arcgis/rest/services/cot_geospatial2/FeatureServer, where mapserver_n is 2 and the layer_id is in brackets after the layer name.
-2. Add a new entry to "bigdata_layers" or "ptc_layers" dictionaries in airflow's variable depending on the destination database. 
-3. If is_audited = True, you must also add a primary key for the new layer to "gcc_layers" in the corresponding airflow variable.
+2. If the table is to be partitioned (`is_audited=False`), you will need to first create it yourself like so: 
+
+```python
+#first pull the layer in to the database, unpartitioned, unaudited
+python3 gis/gccview/gcc_puller_functions.py --mapserver 2 --layer-id 57 --schema-name gis --con ~/db.cfg
+```
+
+```sql
+--then transform that into a partition and attach it to a new partitioned table
+ALTER TABLE gis.school_crossing_guard ADD COLUMN version_date date DEFAULT CURRENT_DATE;
+ALTER TABLE gis.school_crossing_guard RENAME TO school_crossing_guard_20261222;
+
+CREATE TABLE gis.school_crossing_guard (
+    LIKE gis.school_crossing_guard_20261222
+)
+PARTITION BY LIST (version_date);
+
+ALTER TABLE gis.school_crossing_guard ATTACH PARTITION gis.school_crossing_guard_20261222 FOR VALUES IN ('2026-12-22');
+```
+
+3. Add a new entry to "bigdata_layers" or "ptc_layers" dictionaries in airflow's variable depending on the destination database. 
+4. If is_audited = True, you must also add a primary key for the new layer to "gcc_layers" in the corresponding airflow variable.
 
 ## Manually fetch layers
 
