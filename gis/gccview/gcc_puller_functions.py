@@ -1,4 +1,6 @@
 # The official new GCC puller functions file
+import os
+import sys
 import configparser
 import requests
 from datetime import datetime
@@ -8,6 +10,14 @@ from psycopg import connect, sql
 import logging
 import click
 CONFIG = configparser.ConfigParser()
+
+REPO_PATH = os.path.abspath(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+)
+# import custom operators and helper functions
+sys.path.insert(0, os.path.join(REPO_PATH))
+# pylint: disable=wrong-import-position
+from bdit_dag_utils.utils.dag_functions import get_connection
 
 """The following provides information about the code when it is running and prints out the log messages 
 if they are of logging level equal to or greater than INFO"""
@@ -128,25 +138,25 @@ def create_audited_table(output_table, return_json, schema_name, primary_key, co
     # Since this is a temporary table, name it '_table' as opposed to 'table' for now
     temp_table_name = '_' + output_table
     
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             
             col_list = [sql.Identifier((field['name'].lower()).replace('.', '_')) + sql.SQL(' ') + sql.SQL(get_fieldtype(field["type"])) for field in fields]
             col_list.append(sql.Identifier('geom') + sql.SQL(' ') + sql.SQL('geometry'))
             col_list_string = sql.SQL(',').join(col_list)
             
-            LOGGER.info(col_list_string.as_string(con))
+            LOGGER.info(col_list_string.as_string(conn_id))
             create_sql = sql.SQL("CREATE TABLE IF NOT EXISTS {schema_table} ({columns})").format(schema_table = sql.Identifier(schema_name, temp_table_name),
                                                                       columns = col_list_string)
-            LOGGER.info(create_sql.as_string(con))
+            LOGGER.info(create_sql.as_string(conn_id))
             cur.execute(create_sql)
 
             owner_sql = sql.SQL("ALTER TABLE IF EXISTS {schema_table} OWNER to gis_admins").format(schema_table = sql.Identifier(schema_name, temp_table_name))
             cur.execute(owner_sql)
     
     # Add a pk
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             cur.execute(sql.SQL("ALTER TABLE {schema_table} ADD PRIMARY KEY ({pk})").format(schema_table = sql.Identifier(schema_name, temp_table_name),
                                                                                                pk = sql.Identifier(primary_key)))
     return insert_column, excluded_column
@@ -199,8 +209,8 @@ def create_partitioned_table(output_table, return_json, schema_name, conn_id):
     index_name = output_table_with_date + '_idx'
     
     
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             
             yr_partition_sql = sql.SQL(
                 "CREATE TABLE IF NOT EXISTS {schema_child_table} PARTITION OF {schema_parent_table} FOR VALUES FROM (%s) TO (%s) PARTITION BY LIST (version_date);"
@@ -258,17 +268,17 @@ def create_table(output_table, return_json, schema_name, conn_id):
     insert_column_list.append(sql.Identifier('geom'))
     insert_column = sql.SQL(',').join(insert_column_list)
     
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             
             col_list = [sql.Identifier((field['name'].lower()).replace('.', '_')) + sql.SQL(' ') + sql.SQL(get_fieldtype(field["type"])) for field in fields]
             col_list.append(sql.Identifier('geom') + sql.SQL(' ') + sql.SQL('geometry'))
             col_list_string = sql.SQL(',').join(col_list)
             
-            LOGGER.info(col_list_string.as_string(con))
+            LOGGER.info(col_list_string.as_string(conn_id))
             create_sql = sql.SQL("CREATE TABLE IF NOT EXISTS {schema_table} ({columns})").format(schema_table = sql.Identifier(schema_name, output_table),
                                                                       columns = col_list_string)
-            LOGGER.info(create_sql.as_string(con))
+            LOGGER.info(create_sql.as_string(conn_id))
             cur.execute(create_sql)
 
     return insert_column
@@ -406,8 +416,8 @@ def get_data(mapserver, layer_id, include_additional_feature, max_number = None,
 get_src_row_count = partial(get_data, max_number = None, record_max = None, row_count_only = True)
 
 def get_dest_row_count(conn_id, schema, table, is_audited, version_date):
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             if is_audited:
                 cur.execute(sql.SQL("SELECT COUNT(*) FROM {schema}.{table};").format(
                     schema = sql.Identifier(schema),
@@ -504,8 +514,8 @@ def insert_data(output_table, insert_column, return_json, schema_name, conn_id, 
         placeholders=sql.SQL(",").join([sql.Placeholder()] * n_placeholders),
     )
     
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             try:
                 cur.executemany(insert, rows)
             except Exception as e:
@@ -555,8 +565,8 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
     date = pendulum.today().strftime('%Y-%m-%d')
     
     # Find if old table exists
-    with conn_id.get_conn() as con:
-        with con.cursor() as cur:
+    with conn_id.transaction():
+        with conn_id.cursor() as cur:
             
             cur.execute(sql.SQL("SELECT COUNT(1) FROM information_schema.tables WHERE table_schema = %s AND table_name = %s"), (schema_name, output_table))
             result = cur.fetchone()
@@ -613,7 +623,7 @@ def update_table(output_table, insert_column, excluded_column, primary_key, sche
     return status
 #-------------------------------------------------------------------------------------------------------
 # base main function, also compatible with Airflow
-def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional_feature, cred = None, con = None, primary_key = None, is_partitioned = True):
+def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional_feature, con = None, primary_key = None, is_partitioned = True):
     """
     This function calls to the GCCview rest API and inserts the outputs to the output table in the postgres database.
 
@@ -630,10 +640,6 @@ def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional
     
     is_audited : Boolean
         Whether we want to have the table be audited (true) or be non-audited (false)
-    
-    cred : Airflow PostgresHook
-        Contains credentials to enable a connection to a database
-        Expects a valid cred input when running Airflow DAG
     
     con : connection to database
         Connection object that can connect to a particular database
@@ -660,14 +666,14 @@ def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional
     #get first data pull (no offset), create tables.
     return_json = get_data(mapserver, layer_id, include_additional_feature)
     if is_audited:
-        (insert_column, excluded_column) = create_audited_table(output_table, return_json, schema_name, primary_key, cred)
+        (insert_column, excluded_column) = create_audited_table(output_table, return_json, schema_name, primary_key, con)
     elif is_partitioned:
-        (insert_column, output_table) = create_partitioned_table(output_table, return_json, schema_name, cred)
+        (insert_column, output_table) = create_partitioned_table(output_table, return_json, schema_name, con)
     else:
-        insert_column = create_table(output_table, return_json, schema_name, cred)
+        insert_column = create_table(output_table, return_json, schema_name, con)
     
     while keep_adding:
-        status = insert_data(output_table, insert_column, return_json, schema_name, cred, is_audited, is_partitioned)
+        status = insert_data(output_table, insert_column, return_json, schema_name, con, is_audited, is_partitioned)
         record_count = len(return_json['features'])
         total += record_count
         keep_adding = find_limit(return_json) #checks if all records fetched
@@ -679,7 +685,7 @@ def get_layer(mapserver_n, layer_id, schema_name, is_audited, include_additional
     LOGGER.info('%s records from [mapserver: %s, layerID: %d] have been inserted into %s', total, mapserver, layer_id, output_table)
     
     if is_audited:
-        status = update_table(output_table, insert_column, excluded_column, primary_key, schema_name, cred)
+        status = update_table(output_table, insert_column, excluded_column, primary_key, schema_name, con)
         if status != True:
             return status
     
@@ -713,11 +719,9 @@ def manual_get_layer(mapserver, layer_id, schema_name, is_audited, include_addit
     python gcc_puller_functions.py --mapserver 28 --layer-id 28
     --schema-name gis --is-audited --con db.cfg
     """
-    CONFIG.read(con)
-    dbset = CONFIG['DBSETTINGS']
-    connection_obj = connect(**dbset)
+    connection_obj=get_connection(path=con)
+    
     # get_layer function
-
     get_layer(
         mapserver_n = mapserver,
         layer_id = layer_id,
