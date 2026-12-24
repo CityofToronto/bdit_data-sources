@@ -48,7 +48,7 @@ default_args = {'owner': ','.join(DAG_OWNERS),
     tags=["collision", "open_data"]
 )
 
-def ksi_opan_data():
+def ksi_open_data():
 
     refresh_ksi_staging = SQLExecuteQueryOperator(
         sql='''
@@ -288,4 +288,4 @@ def ksi_opan_data():
 
     truncate_and_copy >> status_message()
 
-ksi_opan_data()
+ksi_open_data()
