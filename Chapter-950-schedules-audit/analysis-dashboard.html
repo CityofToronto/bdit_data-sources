@@ -1,0 +1,626 @@
+<!doctype html> <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Municipal schedule audit · Spatial Description Patterns</title>
+<style>
+
+:root{--bg:#f4f7fa;--paper:#fff;--ink:#152a3f;--muted:#637588;--nav:#12283c;--line:#dce5ed;--teal:#117c83;--pale:#e7f5f4;--blue:#3569a6;--bluep:#e9f1fc;--orange:#9c5a1b;--orangep:#fff2e3;--purple:#71569c;--purplep:#f2edfa}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #25a8ad;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.nav{background:var(--nav);color:#e8f2f9;padding:26px 19px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:12px;align-items:center;font-weight:730;font-size:15px;line-height:1.2;padding-bottom:30px}.seal{width:37px;height:37px;border-radius:11px;background:#245b67;display:grid;place-items:center;font-size:19px}.nav-kicker{color:#9cb4c4;text-transform:uppercase;letter-spacing:.13em;font-size:10px;margin:15px 12px}.nav a{display:flex;gap:11px;align-items:center;padding:12px 13px;border-radius:9px;color:#c7d9e5;font-size:13px}.nav a.active,.nav a:hover{background:#24445a;color:white}.nav-bottom{position:absolute;bottom:22px;left:20px;right:20px;border-top:1px solid #405566;padding-top:16px;color:#a8bfcc;font-size:11px}.main{padding:30px 34px 60px;min-width:0;max-width:1690px;width:100%;margin:0 auto}.topline{display:flex;align-items:start;justify-content:space-between;gap:20px}.eyebrow{font-weight:740;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:#19757d}.topline h1{font-size:31px;letter-spacing:-.045em;margin:6px 0 7px;line-height:1.17}.topline p{font-size:14px;color:#5a6e7f;margin:0;max-width:790px;line-height:1.55}.topchip{white-space:nowrap;padding:10px 13px;background:#e8f3ee;border-radius:22px;border:1px solid #c5e1d2;color:#326747;font-size:12px;font-weight:720}.disclaimer{display:flex;align-items:center;gap:10px;border:1px solid #eddcbb;background:#fffaef;color:#775829;padding:11px 15px;border-radius:10px;margin:21px 0 17px;font-size:12px}.mini-icon{flex-shrink:0;display:inline-grid;place-items:center;border-radius:6px;background:#f8e7c1;width:24px;height:24px;font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:21px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 19px;min-height:104px}.stat .label{font-size:12px;color:#63788b;margin-bottom:9px}.stat .value{font-size:27px;font-weight:780;line-height:1.1;letter-spacing:-.04em}.stat .foot{font-size:11px;color:#738598;margin-top:5px}.sectionbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}.sectionbar h2{font-size:19px;letter-spacing:-.025em;margin:0}.sectionbar p{font-size:12px;color:#6c8090;margin:4px 0 0}.section-label{font-size:11px;color:#708597;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.spatial{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(355px,1fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0}.catalog{padding:18px}.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:13px}.tabs{display:flex;gap:4px;padding:4px;background:#edf2f6;border-radius:9px}.tab{border:0;background:transparent;padding:9px 14px;border-radius:7px;color:#536d7e;font-weight:700;font-size:13px}.tab.active{background:white;color:#0f6671;box-shadow:0 1px 4px #1e3f531c}.search{width:225px;min-width:160px;max-width:100%;border:1px solid #d5e0e9;padding:10px 12px;border-radius:8px;background:#fff}.filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:3px 0 15px}.filter{border:1px solid #d6e0e8;background:white;padding:7px 10px;font-size:11.5px;color:#536a7b;border-radius:25px}.filter.active{background:#e6f4f2;border-color:#a1d3ce;color:#0c6872;font-weight:740}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.pattern{background:#fff;border:1px solid #dee7ef;border-radius:11px;padding:14px;min-height:145px;text-align:left;display:flex;flex-direction:column;gap:10px;position:relative;transition:border .14s,background .14s}.pattern:hover{border-color:#7db8ba;background:#fafdff}.pattern.active{border:2px solid #19838a;background:#f3fbfa;padding:13px}.pattern .no{font-size:10px;font-weight:760;text-transform:uppercase;letter-spacing:.1em;color:#8a9caa}.pattern .nm{font-size:14px;font-weight:760;line-height:1.3}.pattern .excerpt{font-size:12px;color:#526779;font-style:italic;line-height:1.42;flex:1;overflow-wrap:anywhere}.pattern .more{font-size:11px;color:#117c83;font-weight:740}.tag{display:inline-block;border-radius:5px;padding:4px 7px;font-size:10.5px;background:#edf2f6;color:#506779;font-weight:650}.tag.measure{background:var(--bluep);color:#2c5b99}.tag.side{background:var(--pale);color:#0c6970}.tag.corner{background:var(--purplep);color:#674993}.tag.missing{background:var(--orangep);color:#8b531a}.detail{padding:20px;position:sticky;top:22px}.detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#6c7e8d;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:740}.detail h3{font-size:21px;line-height:1.18;letter-spacing:-.025em;margin:13px 0 7px}.detail .sub{font-size:12px;color:#697c8c;margin:0 0 16px}.eyelabel{font-size:10.5px;letter-spacing:.075em;text-transform:uppercase;font-weight:780;color:#718596;margin:13px 0 9px}.excerpt-box{background:#f3f7fa;padding:15px;border-left:3px solid #278a91;border-radius:6px;color:#18384b;font-size:15px;line-height:1.58;font-weight:610;overflow-wrap:anywhere}.tokens{display:flex;flex-wrap:wrap;gap:6px}.token{padding:7px 9px;background:#f0f4f7;color:#485d6d;border-radius:7px;font-size:12px}.token.side{background:var(--pale);color:#116e74}.token.measure{background:var(--bluep);color:#275d9d}.token.corner{background:var(--purplep);color:#684c90}.token.missing{background:var(--orangep);color:#9b5d1b}.explanation{font-size:13px;color:#506476;line-height:1.56;margin:9px 0}.hint{margin-top:15px;padding:11px 12px;border-radius:9px;background:#f8fafb;border:1px solid #e5edf1;font-size:11.5px;line-height:1.55;color:#62788b}.hint strong{color:#274253}.detail-cta{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.primary{background:#167a83;border:1px solid #167a83;color:white;padding:10px 13px;border-radius:8px;font-weight:710;font-size:12px}.secondary{background:white;border:1px solid #cbdbe5;color:#376375;padding:10px 13px;border-radius:8px;font-weight:710;font-size:12px}.below{margin-top:19px}.feature-panel,.evidence-panel,.audit-panel{padding:20px;margin-top:14px}.matrixscroll,.recordscroll{overflow:auto}.matrix,.recordtable{border-collapse:collapse;width:100%;font-size:12px}.matrix th,.matrix td,.recordtable th,.recordtable td{padding:11px 12px;text-align:left;border-bottom:1px solid #e8eef3;vertical-align:top}.matrix th,.recordtable th{font-size:11px;font-weight:750;color:#61788b;background:#f7fafc;white-space:nowrap}.matrix th:not(:first-child),.matrix td:not(:first-child){text-align:center}.matrix tr:hover,.recordtable tr:hover{background:#f6fbfc}.matrix td:first-child{font-weight:650}.yes{color:#0b7e80;font-size:17px;font-weight:800}.maybe{color:#b47a31;font-weight:800}.no{color:#b9c6d0}.recordtable td{color:#3c5060}.recordtable .example{font-weight:650;color:#1e3d52;max-width:440px}.recordtable button{border:1px solid #b9d8d9;color:#0b7178;background:#f0fafa;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:700}.audit-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.audit-item{border:1px dashed #d6e0e8;background:#fbfdff;border-radius:10px;padding:15px}.audit-item strong{display:block;font-size:13px;margin-bottom:7px}.audit-item p{margin:0;color:#657889;font-size:12px}.footnote{color:#718394;font-size:11px;margin-top:16px}.empty{padding:33px;text-align:center;color:#718595;border:1px dashed #dce6ee;border-radius:10px}.status{display:inline-flex;align-items:center;gap:5px;background:#edf6ee;color:#45734d;border-radius:14px;padding:5px 9px;font-size:11px;font-weight:700}.print-only{display:none}@media(max-width:1260px){.nav{display:none}.shell{display:block}.main{padding:24px}.spatial{grid-template-columns:minmax(0,1.3fr) minmax(300px,.95fr)}}@media(max-width:800px){.topline{flex-direction:column}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.spatial{grid-template-columns:1fr}.detail{position:static}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-items{grid-template-columns:1fr}.main{padding:18px}.topline h1{font-size:25px}}@media(max-width:500px){.cards,.stats{grid-template-columns:1fr}.search{width:100%}.controls{display:block}.tabs{margin-bottom:10px}.tab{flex:1}}
+
+.stat-link{display:block;text-decoration:none;color:inherit;transition:background .15s,border .15s}.stat-link:hover{background:#f1faf9;border-color:#8dc6c9}.duplicate-panel{padding:22px;scroll-margin-top:18px}.dup-note{background:#fff9eb;border:1px solid #ead7ad;border-radius:9px;padding:13px 15px;font-size:12px;line-height:1.55;color:#765729;margin:14px 0}.dup-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.dup-metric{padding:14px;border-radius:9px;border:1px solid #d9e5ec;background:#f8fbfd}.dup-metric-label{font-size:11px;color:#647b8e;font-weight:700}.dup-metric-value{font-size:26px;font-weight:790;line-height:1.3;margin:4px 0;color:#193e56}.dup-metric-sub{font-size:11px;color:#6c8191}.dup-breakdown{border:1px solid #dce8ee;border-radius:10px;padding:16px 18px;margin:19px 0 22px}.dup-breakdown-title{font-size:13px;font-weight:740;margin-bottom:12px}.dup-breakdown-title span{font-weight:400;font-size:11px;color:#748b9b;margin-left:10px}.dup-bar-row{width:100%;display:grid;grid-template-columns:minmax(210px,1.1fr) minmax(60px,1fr) 42px;gap:10px;align-items:center;background:none;border:0;text-align:left;padding:6px 4px;border-radius:5px;color:#455e6e;font-size:12px}.dup-bar-row:hover,.dup-bar-row:focus{background:#f1f8fa}.dup-track{height:12px;background:#e9eff4;border-radius:4px;overflow:hidden}.dup-fill{display:block;height:100%;background:#528ca6;border-radius:4px}.dup-bar-num{text-align:right;font-weight:760;color:#315871}.dup-reported-note{background:#f5f9fb;color:#62788c;border-radius:7px;padding:10px 12px;margin-top:10px;font-size:11.5px;min-height:35px}.dup-demo-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0}.dup-demo-heading h3{font-size:16px;margin:0 0 3px}.dup-demo-heading p{font-size:12px;color:#657d8e;margin:0}.dup-layout{display:grid;grid-template-columns:minmax(235px,.85fr) minmax(0,1.7fr);gap:15px;align-items:start}.dup-groups{display:flex;flex-direction:column;gap:9px}.dup-group-card{background:#fff;border:1px solid #d9e5ed;border-radius:10px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:7px}.dup-group-card:hover{background:#f7fbfb;border-color:#a0cfd0}.dup-group-card.active{border:2px solid #147d86;background:#f1fbfa;padding:13px}.dup-group-card .title{font-weight:760;font-size:13px}.dup-group-card .detail{position:static;padding:0;border:0;color:#67808f;background:transparent;font-size:11px}.dup-group-card .badge{font-size:10px;font-weight:760;color:#156b72;background:#e4f3f3;border-radius:5px;padding:4px 6px;align-self:start}.dup-group-card.excluded .badge{background:#fff0df;color:#8a5b22}.dup-inspector{border:1px solid #dce5ec;border-radius:10px;padding:16px;min-width:0}.dup-inspector h3{margin:0 0 6px;font-size:16px}.dup-caption{font-size:11.5px;color:#6e8191;margin:7px 0 11px;line-height:1.48}.dup-check{font-size:12px;border-radius:7px;background:#eaf7f2;color:#23684e;padding:11px;margin:10px 0 14px}.dup-check.fail{background:#fff3e6;color:#8c561d}.dup-table-scroll{overflow-x:auto;max-width:100%}.dup-compare-table{border-collapse:collapse;width:100%;font-size:12px}.dup-compare-table th,.dup-compare-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #e5edf1;min-width:120px;overflow-wrap:anywhere;vertical-align:top}.dup-compare-table th{background:#f2f7fa;font-weight:760;color:#557080;white-space:nowrap}.dup-compare-table td:first-child{font-weight:730;min-width:115px}.dup-compare-table td.match{background:#f6fbf8}.dup-compare-table td.mismatch{background:#fff3e7;color:#8b541c;font-weight:730}.dup-compare-table td:last-child,.dup-compare-table th:last-child{min-width:75px;text-align:center}.dup-pill-good{color:#217654;font-weight:800}.dup-pill-bad{color:#a2621f;font-weight:800}@media(max-width:1050px){.dup-layout{grid-template-columns:1fr}.dup-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.dup-summary{grid-template-columns:1fr}.dup-groups{grid-template-columns:1fr}.dup-bar-row{grid-template-columns:minmax(125px,1.2fr) minmax(35px,.7fr) 32px}.dup-demo-heading{display:block}}
+
+.nav{overflow-y:auto}.nav-bottom{position:static;margin-top:24px}.card-count{font-weight:760;color:#167a83;font-size:12px}.pattern .nm{margin-top:1px}.pattern .small-ref{font-size:10px;color:#708797}.detail .refs{font-size:11px;color:#62788b;margin-top:8px}.pattern .excerpt{max-height:5.8em;overflow:hidden}
+.stat .value{overflow-wrap:anywhere}.card-empty{border:1px dashed #cfdde6;padding:20px;border-radius:10px;color:#61778a}.matrix td{font-variant-numeric:tabular-nums}.recordtable td{overflow-wrap:anywhere}.recordtable th{position:sticky;top:0;background:#f7fafc;z-index:1}.recordscroll{max-height:450px;overflow:auto}.recordcontrols,.rowactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:11px 0}.recordcontrols input{border-radius:7px;border:1px solid #cfdde6;padding:9px 11px;min-width:230px;max-width:100%}.recordcontrols select{padding:9px;border-radius:7px;border:1px solid #cfdde6}.pagination{font-size:12px;color:#6b8090;margin-left:auto}.record-detail{margin-top:15px;padding:17px;background:#f9fbfd;border:1px solid #dce7ef;border-radius:11px;scroll-margin-top:15px}.record-detail h3{margin:0 0 8px}.record-detail table{border-collapse:collapse;width:100%;font-size:12px}.record-detail td,.record-detail th{border-bottom:1px solid #e2ebf0;text-align:left;padding:8px;vertical-align:top;overflow-wrap:anywhere}.record-detail th{width:29%;background:#f1f6f9}.record-detail details{margin-top:12px}.record-detail summary{font-weight:700;cursor:pointer}.context-row{display:flex;gap:8px;flex-wrap:wrap}.context-row .tag{font-size:11px}.dup-groups{max-height:430px;overflow:auto}.dup-compare-table{min-width:650px}.dup-bar-row:hover{background:#f3fafb}.pattern-table-hint{font-size:11px;color:#688196}.dup-filter{border:1px solid #d8e4ec;padding:8px 10px;border-radius:7px;width:100%;margin:6px 0 12px}.download-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.download-list a{border:1px solid #cbdfe8;border-radius:7px;padding:8px 10px;color:#146775;background:#f7fcfc;font-size:11px;font-weight:730;text-decoration:none}.audit-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5edf1;padding:10px 0;gap:12px}.audit-row button{background:none;border:0;color:#176b82;text-decoration:underline;cursor:pointer;text-align:left;font:inherit}.audit-row small{color:#708496}.coverage-table{border-collapse:collapse;width:100%;font-size:12px}.coverage-table th,.coverage-table td{padding:9px;border-bottom:1px solid #e4edf2;text-align:left}.notice{background:#fff8e9;border:1px solid #eadcbd;border-radius:8px;padding:11px;font-size:12px;color:#6e5d41}.dup-compare-scroller{overflow-x:auto}.meta-note{font-size:11px;color:#718395}.tag.stat{padding:3px 7px;min-height:0;display:inline-block}.badge-issue{background:#fff3e6;color:#8b561a}.matrix td:first-child{max-width:290px;text-align:left}.tabs{flex-wrap:wrap}.smallcaps{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#708799;font-weight:750}.recordtable button{white-space:nowrap}.panel-header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.topchip{background:#e8f3ee}@media(max-width:600px){.recordcontrols input{min-width:0;width:100%}.detail{top:auto}.dup-summary{grid-template-columns:1fr}.main{padding:12px}.dup-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dup-summary {
+    display: block;
+    margin: 15px 0 18px;
+}
+
+.dup-summary .dup-metric {
+    width: 100%;
+    max-width: 320px;
+}
+
+.dup-review-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.7fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.dup-review-grid > div {
+    min-width: 0;
+}
+
+@media (max-width: 1000px) {
+    .dup-review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body><div class="shell">
+<aside class="nav">
+<div class="brand"><span class="seal">▦</span> Municipal Schedule<br>Research Dashboard</div>
+<div class="nav-kicker">Navigate</div>
+<a class="active" href="#spatial">◫ &nbsp; Spatial pattern gallery</a>
+<a href="#matrix">⊞ &nbsp; Feature comparison</a>
+<a href="#evidence">⌕ &nbsp; Original records</a>
+<a href="#duplicates">▣ &nbsp; Exact duplicates</a>
+<a href="#audit">≋ &nbsp; Data quality &amp; coverage</a>
+<a href="#textvalidation">⌕ &nbsp; Text and street validation</a>
+<div class="nav-bottom">Local, read-only research output. No remote services, geocoding, or legal conflict inference.</div>
+</aside>
+<main class="main">
+<header class="topline"><div><div class="eyebrow">Municipal bylaw schedule research · Source-derived</div>
+<h1>Spatial description patterns</h1>
+<p>Explore <b>exactly how curbside locations are described</b> in original schedule records. Compare distinct wording forms, their frequency and evidence; examine complete-row duplicates independently.</p></div>
+<div class="topchip">● Data from this audit run</div></header>
+<section class="panel" style="padding:16px;margin:16px 0" id="csvLoader">
+    <strong>Load Chapter 950 outputs</strong>
+        <p>
+            Select master_records.csv. You may also select audit_inventory.json, flagged_records.csv,
+            street_name_validation.csv, and text_typo_candidates.csv for additional details.
+        </p>
+        <input type="file"
+        id="csvFiles"
+        accept=".csv,.json"
+        multiple
+        >
+        <button id="loadCsvButton" class="primary" type="button">
+            Load selected files
+        </button>
+        <p id="csvStatus" role="status">
+            No data loaded. Files are processed locally in your browser.
+        </p>
+</section>
+
+<section class="stats" aria-label="Audit summary">
+<div class="stat"><div class="label">Number of records</div><div id="totalRecords" class="value">—</div><div class="foot" id="sourceCount">Across source schedules</div></div>
+<div class="stat"><div class="label">Populated Location cells</div><div id="locCount" class="value">—</div></div>
+<div class="stat"><div class="label">Populated Between cells</div><div id="betCount" class="value">—</div></div>
+<a href="#duplicates" class="stat stat-link"><div class="label">Duplicates ↗</div><div class="value" id="extraCopies">—</div><div class="foot" id="dupGroupsFoot">Identical original fields, including Action</div></a>
+</section>
+<section id="spatial"><div class="sectionbar"><div><div class="section-label">01 / Explore the text</div><h2>Pattern gallery <span id="countLabel" style="color:#8a9dac;font-weight:450;font-size:13px"></span></h2>
+<p>Cards are derived from the actual data. Each card represents a wording form within a broader pattern family.</p></div><span class="status">● Source values preserved</span></div>
+<div class="spatial"><div class="panel catalog">
+<div class="controls"><div class="tabs" role="tablist" aria-label="Source column"><button class="tab active" role="tab" aria-selected="true" data-col="Location">Location</button><button class="tab" role="tab" aria-selected="false" data-col="Between">Between</button><button class="tab" role="tab" aria-selected="false" data-col="Side">Side</button></div>
+<input id="search" class="search" aria-label="Search pattern examples" placeholder="⌕ Search patterns or wording…"></div>
+<div class="filters" id="filters"></div><div class="cards" id="cards"></div>
+</div>
+<aside class="panel detail"><div class="detail-top"><span>Selected wording pattern</span><span id="detailOrdinal">—</span></div>
+<h3 id="detailName">Select a pattern</h3><p class="sub" id="detailSub"></p>
+<div class="eyelabel">Example</div><div class="excerpt-box" id="detailExample">—</div>
+<div class="refs" id="detailSource"></div><div id="exampleChooser" class="recordcontrols"></div>
+<div class="eyelabel">Recognized structure</div><div class="tokens" id="tokens"></div>
+<div class="eyelabel">What the pattern tells us</div><p class="explanation" id="detailMeaning"></p>
+
+<div class="detail-cta"><button class="primary" id="viewExamples">View matching source records ↓</button><button class="secondary" id="nextPattern">Next pattern →</button></div>
+</aside></div></section>
+<section class="below panel feature-panel" id="matrix"><div class="sectionbar"><div><div class="section-label">02 / Compare characteristics</div><h2>Which features appear together?</h2><p>The matrix displays how many records in each wording form contain a feature; columns can overlap.</p></div><div class="tag">Counts are records within that pattern</div></div>
+<div class="matrixscroll"><table class="matrix"><thead><tr><th>Wording form</th><th>Point</th><th>Distance + unit</th><th>Direction</th><th>Side</th><th>Approx.</th><th>Named place cue</th></tr></thead><tbody id="matrixBody"></tbody></table></div></section>
+<section class="below panel evidence-panel" id="evidence"><div class="sectionbar"><div><div class="section-label">03 / Inspect the evidence</div><h2>Actual source records</h2><p id="evidenceIntro">Select a pattern to view all matching records. Search results are paginated; no rows are omitted from the underlying CSV outputs.</p></div><button class="secondary" id="downloadSelection">Export selected records (CSV)</button></div>
+<div class="recordcontrols"><input id="recordSearch" aria-label="Search selected original records" placeholder="Filter street, wording, file…"><button class="secondary" id="clearPattern">All records for column</button><span class="pagination" id="recordPosition"></span><button class="secondary" id="prevRecord">Previous</button><button class="secondary" id="nextRecord">Next</button></div>
+<div class="recordscroll"><table class="recordtable"><thead><tr><th>Schedule / file</th><th>Street</th><th>Source text</th><th>Pattern family / form</th><th>CSV record</th><th>Inspect</th></tr></thead><tbody id="tableBody"></tbody></table></div><div id="recordDetail" class="record-detail" hidden></div></section>
+<section class="below panel duplicate-panel" id="duplicates"><div class="sectionbar"><div><div class="section-label">04 / Verify complete-row identity</div><h2>Exact duplicate records</h2><p>Every original field must match <b>character-for-character</b> in the <b>same original source CSV</b>, including Action. No normalization is used for duplicate equality.</p></div><span class="tag">All original columns compared</span></div>
+<div class="dup-summary"><div class="dup-metric"><div class="dup-metric-label">Duplicates</div><div class="dup-metric-value" id="dupNumExtras">—</div><div class="dup-metric-sub"></div></div>
+<div class="dup-breakdown"><div class="sectionbar"><div><h3>Duplicates by source schedule</h3><p>Choose a schedule to filter the group list.</p></div><button class="secondary" id="showAllDups">Show all schedules</button></div><div id="dupReportedBars"></div><p class="meta-note" id="dupReportedNote"></p></div>
+<div class="dup-review-grid"><div><h3>Duplicate groups</h3><input class="dup-filter" id="dupSearch" placeholder="Search group ID, schedule or street" aria-label="Search duplicate groups"><div class="dup-groups" id="dupGroups"></div></div>
+<div id="dupInspector" class="dup-inspector"><div class="sectionbar"><div><h3 id="dupInspectorTitle">Select a duplicate group</h3><p class="dup-caption" id="dupInspectorMeta"></p></div></div><div id="dupInspectorStatus"></div><div class="dup-compare-scroller"><table class="dup-compare-table"><thead id="dupCompareHead"></thead><tbody id="dupCompareBody"></tbody></table></div><p class="dup-caption" id="dupInspectorFoot"></p></div></div>
+</section>
+<section class="below panel audit-panel" id="audit"><div class="sectionbar"><div><div class="section-label">05 / Broader data-quality audit</div><h2>Review findings and coverage</h2><p>Formatting review and cross-schedule candidate matches stay separate from descriptive wording categories.</p></div></div>
+<div class="audit-items"><div class="audit-item"><strong id="reviewTotal">—</strong></div><div class="audit-item"><strong id="crossTotal">—</strong></div><div class="audit-item" style="display:none"><strong id="skippedTotal">—</strong></div></div>
+<h3>Flagged observations</h3><div id="auditFlags"></div>
+<h3>Schedule coverage</h3><div class="matrixscroll"><table class="coverage-table"><thead><tr><th>Schedule</th><th>File</th><th>Current to</th><th>Status</th><th>Included</th><th>Duplicates</th></tr></thead><tbody id="coverageBody"></tbody></table></div>
+<div class="notice" id="coverageNotice"></div>
+<h3>Download audit outputs</h3><div class="download-list" id="downloads"></div>
+</section>
+
+<section class="below panel audit-panel" id="textvalidation">
+  <div class="sectionbar"><div><div class="section-label">06 / Reference-assisted quality checks</div>
+  <h2>Spelling and street-name validation</h2>
+  <p>Original wording and street-name mentions in Highway, Between, and Location are compared with the supplied local references. Suggestions require manual review; source values are unchanged.</p></div></div>
+  <div class="audit-items">
+    <div class="audit-item"><strong id="tvTypoCount">—</strong><p>Potential spelling occurrences in selected descriptive fields</p></div>
+    <div class="audit-item"><strong id="tvStreetCount">—</strong><p>Lexical TCL checks across Highway, Between, and Location</p></div>
+    <div class="audit-item"><strong id="tvUnmatchedCount">—</strong><p>Distinct potential street-name spelling candidates (not confirmed errors)</p></div>
+  </div>
+  <div class="notice" id="tvReferenceStatus" style="margin:14px 0"></div>
+  <h3>Potential spelling errors <span class="meta-note">· Candidate suggestions, not corrections</span></h3>
+  <div class="recordcontrols"><input id="tvTypoSearch" placeholder="Search typo, suggestion, source file…" aria-label="Search typo suggestions"><span id="tvTypoShown" class="meta-note"></span></div>
+  <div class="recordscroll"><table class="recordtable"><thead><tr><th>Original word → suggestion</th><th>Column / original context</th><th>Schedule / source record</th><th>Evidence</th></tr></thead><tbody id="tvTypoBody"></tbody></table></div>
+  <h3>Toronto street-name matching <span class="meta-note">· Highway, Between, and Location</span></h3>
+  <div id="tvStreetSummary" class="meta-note"></div>
+  <div class="recordcontrols" style="margin-top:12px">
+    <input id="tvStreetSearch" placeholder="Search original street names, sources, suggestions…" aria-label="Search street names">
+    <select id="tvStreetCategory" aria-label="Street validation category" style="padding:9px;border:1px solid #cfdde6;border-radius:7px;max-width:100%">
+      <option value="SPELLING_REVIEW">Potential spelling candidates</option>
+      <option value="UNRESOLVED_GROUP">Unresolved or complex (not errors)</option>
+      <option value="VARIANTS">Accepted naming variations</option>
+      <option value="ALL">All non-exact reference checks</option>
+    </select>
+    <span id="tvStreetShown" class="meta-note"></span>
+    <button class="secondary" id="tvStreetPrev">Previous</button>
+    <button class="secondary" id="tvStreetNext">Next</button>
+  </div>
+  <div class="recordscroll"><table class="recordtable"><thead><tr><th>Column / original description</th><th>Reference status</th><th>Matched name / possible match</th><th>Schedule / source record</th></tr></thead><tbody id="tvStreetBody"></tbody></table></div>
+</section>
+
+</main></div>
+<script>
+'use strict';
+
+function initializeDashboard(D){
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString();
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byFile = new Map(D.files.map(f=>[f.file,f]));
+const rowKey = r => r.audit_source_file+'|'+r.audit_record_number;
+const byKey = new Map(D.rows.map(r=>[rowKey(r),r]));
+const byPattern = new Map();
+for(const r of D.rows){for(const col of ['Location','Between','Side']){
+ const id=r['audit_spatial_'+col.toLowerCase()+'_pattern'];
+ if(id){if(!byPattern.has(id))byPattern.set(id,[]);byPattern.get(id).push(r);}
+}}
+const patterns = D.patterns;
+const patternById = new Map(patterns.map(p=>[p.id,p]));
+const numerator = (count, total) => total ? (100 * count / total).toFixed(1)+'%' : '—';
+const getSource = (r,col) => col==='Side'? (r.audit_spatial_side_source_value || '') : (r[col] || '');
+const locCoverage = D.coverage.Location, betCoverage = D.coverage.Between, sideCoverage=D.coverage.Side;
+$('totalRecords').textContent=fmt(D.rows.length);
+$('sourceCount').textContent=fmt(D.files.length)+' source schedules';
+$('locCount').textContent=fmt(locCoverage.populated);
+$('betCount').textContent=fmt(betCoverage.populated);
+
+
+const duplicates=D.duplicates;
+const extra=duplicates.reduce((n,g)=>n+g.duplicates,0);
+
+$('extraCopies').textContent=fmt(extra);
+$('dupGroupsFoot').textContent='Inspect every original field';
+
+$('dupNumExtras').textContent=fmt(extra);
+$('reviewTotal').textContent=fmt(D.rows.filter(r=>Number(r.audit_flag_count)>0).length)+' records flagged';
+$('crossTotal').textContent=fmt(D.cross_group_count)+' candidate groups';
+$('skippedTotal').textContent=fmt(D.comparison_skipped)+' records skipped';
+
+let selectedField='Location', selectedFamily='All families', selectedPattern=null, cardQuery='', sampleIndex=0;
+let activeRows=[], recordText='', recordPage=0, activeRowKey=null, customRows=null;
+const patternsForTab=()=>patterns.filter(p=>p.column===selectedField);
+const currentPatterns=()=>patternsForTab().filter(p=>
+ (selectedFamily==='All families'||p.family===selectedFamily) &&
+ (!cardQuery || (p.family+' '+p.form+' '+p.examples.map(x=>x.original).join(' ')).toLowerCase().includes(cardQuery)));
+function patternRowSummary(p){return fmt(p.count)+' record'+(p.count===1?'':'s')+' · '+numerator(p.count,D.coverage[p.column].populated)+' of populated '+p.column+' · '+fmt(p.distinct_wordings)+' distinct wording(s)';}
+function tokenElements(s){const re=/\b(?:between\s+a\s+point|at\s+a\s+point|a\s+point|point|immediately|approximately|approx\.?|about|both\s+sides|both|northeast|northwest|southeast|southwest|north|south|east|west|side|corner|\d+(?:\.\d+)?\s*(?:metres?|meters?|m)\b|\d+(?:\.\d+)?)\b/gi;
+ const ret=[];let pos=0,m;
+ while((m=re.exec(s))!==null){
+  if(m.index>pos&&s.slice(pos,m.index).trim())ret.push([s.slice(pos,m.index).trim(),'']);
+  let x=m[0], c=/\d/.test(x)&&/\d/.test(x[0])?'measure':/\bside\b/i.test(x)?'side':/corner/i.test(x)?'corner':/^(approximately|approx|about)/i.test(x)?'missing':'';
+  ret.push([x,c]);pos=re.lastIndex;
+ }
+ if(pos<s.length && s.slice(pos).trim())ret.push([s.slice(pos).trim(),'']);
+ if(!ret.length)ret.push([s,'']);
+ return ret.slice(0,35);
+}
+function renderTabs(){document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.col===selectedField;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});}
+function renderFilters(){const fams=['All families',...new Set(patternsForTab().map(p=>p.family))].sort((a,b)=>a==='All families'?-1:b==='All families'?1:a.localeCompare(b));
+ $('filters').innerHTML=fams.map(f=>'<button class="filter '+(f===selectedFamily?'active':'')+'" data-family="'+esc(f)+'">'+esc(f)+'</button>').join('');
+ for(const b of $('filters').querySelectorAll('button'))b.onclick=()=>{selectedFamily=b.dataset.family;selectedPattern=currentPatterns()[0]?.id||null;customRows=null;renderGallery();};
+}
+function renderCards(){const arr=currentPatterns();$('countLabel').textContent='· '+fmt(arr.length)+' wording forms';
+
+ $('cards').innerHTML=arr.length?arr.map((p,i)=>{
+ const ex=p.examples[0]||{};const ref=ex.schedule_name?' · '+ex.schedule_name+' / record '+ex.record_number:'';
+ return '<button class="pattern '+(selectedPattern===p.id?'active':'')+'" data-id="'+esc(p.id)+'" aria-pressed="'+(selectedPattern===p.id)+'">'+
+ '<span class="no">FORM '+String(i+1).padStart(2,'0')+' · '+esc(p.family)+'</span><span class="nm">'+esc(p.form)+'</span><span class="excerpt">“'+esc(ex.original||'')+'”</span><span class="card-count">'+esc(patternRowSummary(p))+'</span><span class="small-ref">'+esc(ex.source_file||'')+esc(ref)+'</span><span class="more">Explore original records →</span></button>';}).join(''):'<div class="card-empty">No patterns match this search. Try removing the filter.</div>';
+ for(const b of $('cards').querySelectorAll('[data-id]'))b.onclick=()=>pickPattern(b.dataset.id);
+}
+function renderDetail(){const p=patternById.get(selectedPattern);
+ if(!p){$('exampleChooser').replaceChildren();$('detailName').textContent='No matching pattern';$('detailSub').textContent='';$('detailExample').textContent='—';$('detailSource').textContent='';$('tokens').replaceChildren();$('detailMeaning').textContent='';return;}
+ const sample=p.examples[Math.min(sampleIndex,p.examples.length-1)]||{};
+ $('detailOrdinal').textContent=p.column+' · '+p.id;
+ $('detailName').textContent=p.form;
+ $('detailSub').textContent=p.family+' · '+patternRowSummary(p);
+ $('detailExample').textContent=sample.original||'';
+ $('detailSource').textContent=sample.source_file+' · '+sample.schedule_name+' · '+sample.street+' · CSV record '+sample.record_number;
+ $('exampleChooser').innerHTML=p.examples.length>1?'<span class="meta-note">Example '+(Math.min(sampleIndex,p.examples.length-1)+1)+' of '+p.examples.length+' shown · '+fmt(p.distinct_wordings)+' distinct exact wording values in this form</span><button class="secondary" id="otherSample">Next example →</button>':'<span class="meta-note">'+fmt(p.distinct_wordings)+' distinct exact wording values in this form</span>';
+ const nextEx=$('otherSample');if(nextEx)nextEx.onclick=()=>{sampleIndex=(sampleIndex+1)%p.examples.length;renderDetail();};
+ $('tokens').innerHTML=tokenElements(sample.original||'').map(([txt,c])=>'<span class="token '+c+'">'+esc(txt)+'</span>').join('<span style="color:#a5b5c1">→</span>');
+ const attrs=Object.entries(p.features).filter(([k,v])=>v>0).map(([k,v])=>k+': '+fmt(v)+'/'+fmt(p.count));
+ $('detailMeaning').textContent= 'Detected attributes in this group — '+(attrs.length?attrs.join(' · '):'No predefined feature detected')+'. The example and its record reference are taken directly from source data.';
+
+}
+function renderMatrix(){const arr=currentPatterns();const fields=['point','distance','direction','side','approximate','namedPlace'];
+ $('matrixBody').innerHTML=arr.map(p=>'<tr><td><button class="secondary" style="text-align:left;border:0;background:none;color:#136e7b" data-id="'+esc(p.id)+'">'+esc(p.form)+'</button><div class="meta-note">'+esc(p.family)+' · n='+fmt(p.count)+'</div></td>'+fields.map(f=>{const n=p.features[f]||0;const cl=n===p.count?'yes':n?'maybe':'no';return '<td title="'+n+' of '+p.count+' records">'+'<span class="'+cl+'">'+(n?fmt(n)+'/'+fmt(p.count):'—')+'</span></td>'}).join('')+'</tr>').join('');
+ for(const b of $('matrixBody').querySelectorAll('button'))b.onclick=()=>pickPattern(b.dataset.id);
+}
+function pickPattern(id,scroll=false){selectedPattern=id;sampleIndex=0;customRows=null;recordText='';$('recordSearch').value='';recordPage=0;activeRowKey=null;renderCards();renderDetail();renderRecords();$('recordDetail').hidden=true;if(scroll)$('evidence').scrollIntoView({behavior:'smooth'});}
+function renderGallery(){renderTabs();renderFilters();const arr=currentPatterns();if(!arr.some(p=>p.id===selectedPattern))selectedPattern=arr[0]?.id||null;
+ renderCards();renderDetail();renderMatrix();renderRecords();}
+function setField(col){sampleIndex=0;selectedField=col;selectedFamily='All families';cardQuery='';$('search').value='';selectedPattern=patternsForTab()[0]?.id||null;customRows=null;recordText='';$('recordSearch').value='';recordPage=0;renderGallery();}
+function recordsForView(){return customRows || (selectedPattern ? (byPattern.get(selectedPattern)||[]):D.rows.filter(r=>!!r['audit_spatial_'+selectedField.toLowerCase()+'_pattern']));}
+function renderRecords(){const base=recordsForView();activeRows=recordText?base.filter(r=>{
+ const p=patternById.get(r['audit_spatial_'+selectedField.toLowerCase()+'_pattern']);return [r.Highway,r.audit_source_file,r.audit_schedule_name,r.audit_record_number,getSource(r,selectedField),p?.family,p?.form,r.Action].some(v=>String(v||'').toLowerCase().includes(recordText));}):base;
+ if(recordPage*25>=activeRows.length)recordPage=0;
+ const shown=activeRows.slice(recordPage*25,(recordPage+1)*25);
+ const p=patternById.get(selectedPattern);
+ $('evidenceIntro').textContent=customRows?'Records selected from a data-quality review. All original fields are available via Inspect.':p?('Showing original '+selectedField+' entries classified as “'+p.family+' / '+p.form+'”. Counts refer to records, not unique wordings.'):'All populated '+selectedField+' cells; select a wording pattern to filter.';
+ $('tableBody').innerHTML=shown.map(r=>{const id=r['audit_spatial_'+selectedField.toLowerCase()+'_pattern'],cat=patternById.get(id);
+ return '<tr><td>'+esc(r.audit_schedule_name)+'<div class="meta-note">'+esc(r.audit_source_file)+'</div></td><td>'+esc(r.Highway)+'</td><td class="example">'+esc(getSource(r,selectedField)||'(no original value in this column)')+'</td><td>'+esc(cat?.family||'—')+'<div class="meta-note">'+esc(cat?.form||'—')+'</div></td><td>'+esc(r.audit_record_number)+'</td><td><button data-row="'+esc(rowKey(r))+'">Inspect</button></td></tr>';}).join('')||'<tr><td colspan="6">No source records match this filter.</td></tr>';
+ for(const b of $('tableBody').querySelectorAll('button'))b.onclick=()=>inspectRow(byKey.get(b.dataset.row));
+ $('recordPosition').textContent=fmt(activeRows.length)+' records · page '+(activeRows.length?recordPage+1:0)+'/'+Math.max(1,Math.ceil(activeRows.length/25));
+ $('prevRecord').disabled=recordPage===0;$('nextRecord').disabled=(recordPage+1)*25>=activeRows.length;
+}
+function inspectRow(r){if(!r)return;activeRowKey=rowKey(r);const n=$('recordDetail');n.hidden=false;
+ const info=byFile.get(r.audit_source_file);const flags=(()=>{try{return JSON.parse(r.audit_flag_details||'[]')}catch(e){return []}})();
+ let parts='<h3>'+esc(r.Highway||'Street name not supplied')+' · record '+esc(r.audit_record_number)+'</h3><div class="context-row"><span class="tag">'+esc(r.audit_schedule_name)+'</span><span class="tag">'+esc(r.audit_source_file)+'</span><span class="tag">Snapshot: '+esc(r.audit_current_to)+'</span><span class="tag">End physical line: '+esc(r.audit_physical_end_line)+'</span></div>';
+ parts+='<p class="meta-note">'+fmt(flags.length)+' review flags · '+esc(r.audit_duplicate_group?'Exact duplicate group '+r.audit_duplicate_group:'No exact duplicate group')+' · '+esc(r.audit_place_group?'Candidate place group '+r.audit_place_group:'No place group')+'</p>';
+ if(r.audit_duplicate_group)parts+='<p><button class="secondary" id="inspectDup">Open complete duplicate comparison ('+esc(r.audit_duplicate_group)+')</button></p>';
+ if(r.audit_place_group)parts+='<p><button class="secondary" id="inspectPlace">View this candidate place-text group</button></p>';
+ if(flags.length){parts+='<details><summary>Review observations ('+fmt(flags.length)+')</summary><table><tbody>'+flags.map(i=>'<tr><th>'+esc(D.labels[i.check]||i.check)+'</th><td>'+esc(i.column||'(record)')+' — '+esc(i.evidence)+'</td></tr>').join('')+'</tbody></table></details>';}
+ parts+='<details open><summary>Every original source field (verbatim)</summary><table><tbody>'+info.headers.map(h=>'<tr><th>'+esc(h)+'</th><td>'+esc(r[h]||'')+'</td></tr>').join('')+'</tbody></table></details>';
+ // parts+='<details><summary>Derived classifications and limitations</summary><table><tbody>'+[
+ // ['Side classification',r.audit_side_category+' · '+r.audit_side_rule],['Location classification',r.audit_location_field_category+' · '+r.audit_location_field_rule],['Between classification',r.audit_between_category+' · '+r.audit_between_rule],['Time features',r.audit_time_features]
+ // ].map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join('')+'</tbody></table></details>';
+ n.innerHTML=parts;
+ const b=$('inspectDup');if(b)b.onclick=()=>{selectDuplicate(r.audit_duplicate_group);$('duplicates').scrollIntoView({behavior:'smooth'});};
+ const c=$('inspectPlace');if(c)c.onclick=()=>{customRows=D.rows.filter(x=>x.audit_place_group===r.audit_place_group);selectedPattern=null;recordText='';$('recordSearch').value='';recordPage=0;renderRecords();$('evidence').scrollIntoView({behavior:'smooth'});};
+ n.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('search').addEventListener('input',e=>{cardQuery=e.target.value.toLowerCase();renderGallery();});
+for(const b of document.querySelectorAll('.tab'))b.onclick=()=>setField(b.dataset.col);
+$('nextPattern').onclick=()=>{const arr=currentPatterns();const n=arr.findIndex(p=>p.id===selectedPattern);if(arr.length)pickPattern(arr[(n+1)%arr.length].id);};
+$('viewExamples').onclick=()=>{$('evidence').scrollIntoView({behavior:'smooth'});};
+$('clearPattern').onclick=()=>{customRows=null;selectedPattern=null;recordText='';$('recordSearch').value='';recordPage=0;renderCards();renderDetail();renderRecords();};
+$('recordSearch').addEventListener('input',e=>{recordText=e.target.value.toLowerCase();recordPage=0;renderRecords();});
+$('prevRecord').onclick=()=>{recordPage=Math.max(0,recordPage-1);renderRecords();};
+$('nextRecord').onclick=()=>{recordPage++;renderRecords();};
+function csvExport(rows, fields, name){const lines=[fields,...rows.map(r=>fields.map(f=>String(r[f]??'')))];const content='\ufeff'+lines.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('downloadSelection').onclick=()=>{const keys=['audit_source_file','audit_record_number','audit_schedule_name','Highway',...(selectedField==='Side'?['audit_spatial_side_source_field','audit_spatial_side_source_value']: [selectedField]),'audit_spatial_'+selectedField.toLowerCase()+'_pattern','audit_duplicate_group','audit_flags'];const fields=[...new Set(keys.filter(k=>k!=='Side'||D.fields.includes('Side')).filter(k=>k!=='Location'||D.fields.includes('Location')).filter(k=>k!=='Between'||D.fields.includes('Between')))];csvExport(activeRows,fields,'spatial_'+selectedField.toLowerCase()+'_selected_records.csv');};
+
+// Exact duplicates: source-file scope, original field lists, identical strings.
+let selectedDup=duplicates[0]?.group||null, dupFile='ALL', dupText='';
+const groupById=new Map(duplicates.map(g=>[g.group,g]));
+function dupGroupsForView(){return duplicates.filter(g=>{
+ const r=byKey.get(g.source_file+'|'+g.records[0]);return (dupFile==='ALL'||g.source_file===dupFile)&&(!dupText||(g.group+' '+g.source_file+' '+(r?.Highway||'')+' '+(r?.audit_schedule_name||'')).toLowerCase().includes(dupText));});}
+function renderDupBars(){const counts=new Map();for(const g of duplicates)counts.set(g.source_file,(counts.get(g.source_file)||0)+g.duplicates);
+ const arr=[...counts].sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...arr.map(x=>x[1]));
+ $('dupReportedBars').innerHTML=arr.length?arr.map(([f,n])=>'<button class="dup-bar-row" data-f="'+esc(f)+'" aria-label="'+esc(byFile.get(f)?.schedule_name||f)+': '+n+' duplicates"><span>'+esc(byFile.get(f)?.schedule_name||f)+' <small>['+esc(f)+']</small></span><span class="dup-track"><span class="dup-fill" style="width:'+(100*n/max)+'%"></span></span><span class="dup-bar-num">'+fmt(n)+'</span></button>').join(''):'<p class="meta-note">No exact duplicate groups found in included records.</p>';
+ for(const b of $('dupReportedBars').querySelectorAll('button'))b.onclick=()=>{dupFile=b.dataset.f;selectedDup=dupGroupsForView()[0]?.group||null;renderDuplicates();};
+ $('dupReportedNote').textContent=dupFile==='ALL'?'Showing all source schedules. Select a bar to limit the list.':'Filtered to '+byFile.get(dupFile)?.schedule_name+' ['+dupFile+']. Click “Show all schedules” to reset.';
+}
+function renderDupGroups(){const list=dupGroupsForView();if(!list.some(g=>g.group===selectedDup))selectedDup=list[0]?.group||null;
+ $('dupGroups').innerHTML=list.length?list.map(g=>{const r=byKey.get(g.source_file+'|'+g.records[0]);return '<button class="dup-group-card '+(selectedDup===g.group?'active':'')+'" data-group="'+esc(g.group)+'"><span class="badge">EXACT MATCH · '+esc(g.group)+'</span><span class="title">'+esc(r?.Highway||'Street not supplied')+'</span><span class="detail">'+esc(r?.audit_schedule_name||g.source_file)+' · '+fmt(g.records.length)+' records · '+fmt(g.duplicates)+' duplicates</span><span style="font-size:11px;color:#147980;font-weight:740">Compare all original fields →</span></button>';}).join(''):'<p class="meta-note">No duplicate groups match this filter.</p>';
+ for(const b of $('dupGroups').querySelectorAll('button'))b.onclick=()=>selectDuplicate(b.dataset.group);
+}
+function renderDupCompare(){const group=groupById.get(selectedDup);if(!group){$('dupInspectorTitle').textContent='No group selected';$('dupInspectorMeta').textContent='';$('dupInspectorStatus').replaceChildren();$('dupCompareHead').replaceChildren();$('dupCompareBody').replaceChildren();$('dupInspectorFoot').textContent='';return;}
+ const mem=group.records.map(n=>byKey.get(group.source_file+'|'+n)).filter(Boolean);
+ const headers=byFile.get(group.source_file)?.headers||[];
+ const same=mem.length===group.records.length && headers.every(f=>mem.every(r=>r[f]===mem[0][f]));
+ $('dupInspectorTitle').textContent='Group '+group.group+' · '+(mem[0]?.Highway||'Street unknown');
+ $('dupInspectorMeta').textContent=(mem[0]?.audit_schedule_name||'')+' · '+group.source_file+' · records '+group.records.join(', ');
+ $('dupInspectorStatus').innerHTML='<div class="dup-check '+(same?'':'fail')+'"><strong>'+(same?'✓ VERIFIED EXACT MATCH':'✕ COMPARISON COULD NOT BE VERIFIED')+'</strong> · '+fmt(headers.length)+' original source columns checked · '+fmt(mem.length)+' records in the group · '+fmt(group.duplicates)+' duplicates.</div>';
+ $('dupCompareHead').innerHTML='<tr><th>Original column</th>'+mem.map(r=>'<th>CSV record '+esc(r.audit_record_number)+'</th>').join('')+'<th>All match?</th></tr>';
+ $('dupCompareBody').innerHTML=headers.map(f=>{const ok=mem.every(r=>r[f]===mem[0][f]);return '<tr><td><b>'+esc(f)+(f==='Action'?' (required)':'')+'</b></td>'+mem.map(r=>'<td class="'+(ok?'match':'mismatch')+'">'+(r[f]===''?'<em>(blank)</em>':esc(r[f]))+'</td>').join('')+'<td><span class="'+(ok?'dup-pill-good':'dup-pill-bad')+'">'+(ok?'✓ Yes':'✕ No')+'</span></td></tr>';}).join('');
+ $('dupInspectorFoot').textContent=same?'All original columns match character-for-character.':'A mismatch or missing source member prevents independent verification; do not treat this group as confirmed.';
+}
+function selectDuplicate(group){selectedDup=group;dupFile='ALL';dupText='';$('dupSearch').value='';renderDuplicates();}
+function renderDuplicates(){renderDupBars();renderDupGroups();renderDupCompare();}
+$('showAllDups').onclick=()=>{dupFile='ALL';renderDuplicates();};
+$('dupSearch').oninput=e=>{dupText=e.target.value.toLowerCase();renderDupGroups();renderDupCompare();};
+
+// Audit observations and coverage. Flag counts are occurrences, not distinct source rows.
+const stats=new Map();for(const i of D.issues){if(!stats.has(i.check))stats.set(i.check,{n:0,sample:i});stats.get(i.check).n++;}
+const ranked=[...stats].sort((a,b)=>b[1].n-a[1].n);
+$('auditFlags').innerHTML=ranked.map(([code,z])=>'<div class="audit-row"><div><button data-code="'+esc(code)+'">'+esc(D.labels[code]||code)+'</button><br><small>Example: '+esc(z.sample.source_file)+' · record '+esc(z.sample.record_number)+' · '+esc(z.sample.evidence).slice(0,230)+'</small></div><strong>'+fmt(z.n)+' flags</strong></div>').join('')||'<p>No flags recorded by implemented checks.</p>';
+for(const b of $('auditFlags').querySelectorAll('button'))b.onclick=()=>{
+ const code=b.dataset.code,ids=new Set(D.issues.filter(i=>i.check===code&&i.scope==='record').map(i=>i.source_file+'|'+i.record_number));
+ customRows=D.rows.filter(r=>ids.has(rowKey(r)));selectedPattern=null;recordText='';$('recordSearch').value='';recordPage=0;renderRecords();$('evidence').scrollIntoView({behavior:'smooth'});
+};
+$('coverageBody').innerHTML=[...D.files].sort((a,b)=>(b.accepted_records||0)-(a.accepted_records||0)).map(f=>'<tr><td>'+esc(f.schedule_name)+'</td><td>'+esc(f.file)+'</td><td>'+esc(f.current_to||'—')+'</td><td>'+esc(f.status)+'</td><td>'+fmt(f.accepted_records)+'</td><td>'+fmt(f.duplicate_occurrences)+'</td></tr>').join('');
+const bad=D.files.filter(f=>f.status!=='parsed');
+$('coverageNotice').textContent=bad.length?'Incomplete source files excluded from master dataset: '+bad.map(f=>f.file+' ('+(f.error||'integrity check failed')+')').join('; ')+'. Check audit_inventory.json.':'';
+$('downloads').textContent='Source files remain on your computer. Use "Export selected records (CSV)" to download any filtered records.';
+
+// Initialize from the most frequent Location pattern, with fallbacks.
+selectedPattern=patternsForTab()[0]?.id||null;renderGallery();renderDuplicates();
+const textV = D.text_validation || {references:{},spelling:[],streets:[],street_summary:{}};
+const rsrc=textV.references||{};
+$('tvTypoCount').textContent=fmt(textV.spelling.length)+' suggestions';
+$('tvStreetCount').textContent=fmt(textV.street_total??textV.streets.length)+' checked';
+$('tvUnmatchedCount').textContent=fmt(new Set(textV.streets.filter(x=>x.match_status==='SPELLING_REVIEW').map(x=>x.source_column+'|'+(x.extracted_name||'').trim().toLowerCase())).size)+' distinct';
+$('tvReferenceStatus').textContent=[
+ 'Canadian dictionary: '+(rsrc.canadian_stems_loaded?fmt(rsrc.canadian_stems_loaded)+' base entries':'not supplied'),
+ 'Toronto Centreline: '+(rsrc.distinct_tcl_name_forms?fmt(rsrc.distinct_tcl_name_forms)+' name forms':'not supplied'),
+].join(' · ');
+function openTextRow(file,number){
+ const r=byKey.get(file+'|'+number);
+ if(!r)return;
+ customRows=[r];selectedPattern=null;recordText='';$('recordSearch').value='';recordPage=0;
+ renderRecords();$('evidence').scrollIntoView({behavior:'smooth'});
+ if(typeof inspectRow==='function'){inspectRow(r);}
+}
+function renderTypoTable(){
+ const q=$('tvTypoSearch').value.toLowerCase();
+ const arr=textV.spelling.filter(x=>(x.original_word+' '+x.suggested_word+' '+x.original_field_text+' '+x.schedule+' '+x.source_file).toLowerCase().includes(q));
+ $('tvTypoShown').textContent=fmt(arr.length)+' matches · first 100 shown';
+ $('tvTypoBody').innerHTML=arr.slice(0,100).map(x=>'<tr><td><b>'+esc(x.original_word)+'</b> → '+esc(x.suggested_word)+'</td><td>'+esc(x.column)+' · '+esc(x.original_field_text)+'</td><td>'+esc(x.schedule)+' · '+esc(x.source_file)+' · record '+esc(x.record_number)+'</td><td><button class="secondary" data-file="'+esc(x.source_file)+'" data-record="'+esc(x.record_number)+'">Inspect original</button></td></tr>').join('')||'<tr><td colspan="4">No spelling suggestions in this selection, or spelling dictionary not enabled.</td></tr>';
+ for(const b of $('tvTypoBody').querySelectorAll('button'))b.onclick=()=>openTextRow(b.dataset.file,b.dataset.record);
+}
+// Keep potential errors separate from reference gaps and accepted variations.
+const streetNonErrors = new Set(['EXACT', 'TCL_MENTION']);
+const unresolvedStatuses = new Set(['UNRESOLVED', 'COMPLEX_HIGHWAY', 'AMBIGUOUS_QUALIFIER', 'AMBIGUOUS', 'BLANK']);
+const variantStatuses = new Set(['ACCEPTED_VARIANT', 'UNDIRECTED']);
+const streetLabels = {
+ EXACT:'Exact TCL reference name', TCL_MENTION:'TCL name mentioned in description',
+ SPELLING_REVIEW:'Potential spelling variation — manual review',
+ UNRESOLVED:'Unresolved name — not a confirmed error',
+ COMPLEX_HIGHWAY:'Complex Highway description — not a confirmed error',
+ AMBIGUOUS_QUALIFIER:'Unresolved qualifier — not a confirmed error',
+ AMBIGUOUS:'Multiple plausible names — unresolved',
+ ACCEPTED_VARIANT:'Accepted spelling, punctuation or abbreviation variant',
+ UNDIRECTED:'Undirected name with TCL directional alternatives',
+ BLANK:'No street name provided'
+};
+let streetPage=0;
+const STREET_PAGE_SIZE=100;
+function renderStreetTable(){
+ const q=$('tvStreetSearch').value.toLowerCase().trim();
+ const group=$('tvStreetCategory').value;
+ const arr=textV.streets.filter(x=>{
+   if(streetNonErrors.has(x.match_status))return false;
+   if(group==='SPELLING_REVIEW' && x.match_status!=='SPELLING_REVIEW')return false;
+   if(group==='UNRESOLVED_GROUP' && !unresolvedStatuses.has(x.match_status))return false;
+   if(group==='VARIANTS' && !variantStatuses.has(x.match_status))return false;
+   return !q || [x.source_column,x.original_field_text,x.extracted_name,x.match_status,
+      x.reference_name_or_candidates,x.schedule,x.source_file,x.match_notes]
+      .some(v=>String(v||'').toLowerCase().includes(q));
+ });
+ arr.sort((a,b)=>{
+   const priority={SPELLING_REVIEW:0,UNRESOLVED:1,AMBIGUOUS:2,AMBIGUOUS_QUALIFIER:3,COMPLEX_HIGHWAY:4,UNDIRECTED:5,ACCEPTED_VARIANT:6};
+   return (priority[a.match_status]??9)-(priority[b.match_status]??9)
+       || (a.extracted_name||a.original_field_text).localeCompare(b.extracted_name||b.original_field_text);
+ });
+ if(streetPage*STREET_PAGE_SIZE>=arr.length)streetPage=0;
+ const start=streetPage*STREET_PAGE_SIZE;
+ const visible=arr.slice(start,start+STREET_PAGE_SIZE);
+ const distinct=new Set(arr.map(x=>x.source_column+'|'+String(x.extracted_name||x.original_field_text).trim().toLowerCase())).size;
+ $('tvStreetShown').textContent=fmt(distinct)+' distinct column/name values · '+fmt(arr.length)+
+   ' source checks · showing '+(arr.length?fmt(start+1)+'–'+fmt(start+visible.length):'0')+' of '+fmt(arr.length);
+ $('tvStreetPrev').disabled=streetPage===0;
+ $('tvStreetNext').disabled=start+STREET_PAGE_SIZE>=arr.length;
+ $('tvStreetBody').innerHTML=visible.map(x=>'<tr><td><b>'+esc(x.source_column)+'</b> · '+esc(x.original_field_text)+
+    '<div class="meta-note">Extracted: '+esc(x.extracted_name||'(no safely extracted name)')+'</div></td><td>'+esc(streetLabels[x.match_status]||x.match_status)+
+    (x.source_qualifier?'<div class="meta-note">Qualifier: '+esc(x.source_qualifier)+'</div>':'')+
+    '</td><td>'+esc(x.reference_name_or_candidates||'No TCL suggestion')+
+    (x.match_notes?'<div class="meta-note">'+esc(x.match_notes)+'</div>':'')+
+    '</td><td>'+esc(x.schedule)+' · '+esc(x.source_file)+' · record '+esc(x.record_number)+
+    ' <button class="secondary" data-file="'+esc(x.source_file)+'" data-record="'+esc(x.record_number)+'">Inspect</button></td></tr>').join('')
+    || '<tr><td colspan="4">No entries in this review category/search. Other categories remain available.</td></tr>';
+ for(const b of $('tvStreetBody').querySelectorAll('button'))b.onclick=()=>openTextRow(b.dataset.file,b.dataset.record);
+}
+$('tvStreetCategory').onchange=()=>{streetPage=0;renderStreetTable();};
+$('tvStreetPrev').onclick=()=>{streetPage=Math.max(0,streetPage-1);renderStreetTable();};
+$('tvStreetNext').onclick=()=>{streetPage++;renderStreetTable();};
+$('tvStreetSummary').textContent=[Object.entries(textV.street_by_column||{}).map(([k,v])=>k+': '+fmt(v)+' checks').join(' · '),Object.entries(textV.street_summary).map(([k,v])=>k+': '+fmt(v)).join(' · ')].filter(Boolean).join(' — ')||'No TCL reference supplied; street matching was not run.';
+$('tvTypoSearch').oninput=renderTypoTable;
+$('tvStreetSearch').oninput=()=>{streetPage=0;renderStreetTable();};
+renderTypoTable();renderStreetTable();
+
+}
+
+// Local CSV loader: runs locally in the browser.
+function parseCSV(text) {
+  let columns = null, cells = [], quoted = false, start = 0;
+  let chunks = [];
+  const records = [];
+  for (let i = 0; i <= text.length; i++) {
+    const c = i === text.length ? 10 : text.charCodeAt(i);
+    if (c === 34) {
+      if (quoted && text.charCodeAt(i + 1) === 34) {
+        chunks.push(text.slice(start, i), '"');
+        i++;
+        start = i + 1;
+      } else if (quoted) {
+        chunks.push(text.slice(start, i));
+        quoted = false;
+        start = i + 1;
+      } else if (i === start) {
+        quoted = true;
+        start = i + 1;
+      }
+    } else if (!quoted && (c === 44 || c === 10 || c === 13)) {
+      const tail = text.slice(start, i);
+      let value;
+      if (chunks.length) {
+        chunks.push(tail);
+        value = chunks.join('');
+        chunks = [];
+      } else value = tail;
+      cells.push(value);
+      if (c !== 44) {
+        if (c === 13 && text.charCodeAt(i + 1) === 10) i++;
+        if (columns === null) {
+          columns = cells.map((v, k) => k === 0 ? v.replace(/^\uFEFF/, '') : v);
+        } else if (cells.some(v => v !== '')) {
+          if (cells.length !== columns.length) throw new Error('CSV column count differs from the header.');
+          const record = {};
+          for (let k = 0; k < columns.length; k++) record[columns[k]] = cells[k];
+          records.push(record);
+        }
+        cells = [];
+      }
+      start = i + 1;
+    }
+  }
+  if (quoted) throw new Error('CSV ended inside a quoted field.');
+  return {columns: columns || [], records};
+}
+function getPatternFeatures(s) {
+  return {
+    point: /\bpoint\b/i.test(s),
+    distance: /\b\d+(?:\.\d+)?\s*(?:metres?|meters?|m)\b/i.test(s),
+    direction: /\b(?:northeast|northwest|southeast|southwest|north|south|east|west)\b/i.test(s),
+    side: /^\s*(?:northeast|northwest|southeast|southwest|north|south|east|west)\s+side\b/i.test(s) ||
+      /^(?:north|south|east|west)(?:\s+side)?$/i.test(s.trim()) || /^both(?:\s+sides)?$/i.test(s.trim()),
+    approximate: /\b(?:approximately|approx\.?|about)\b/i.test(s),
+    namedPlace: /\b(?:street|st\.?|road|rd\.?|avenue|ave\.?|boulevard|blvd\.?|court|crescent|lane|laneway|drive|way|trail|place|square|parkway|highway)\b/i.test(s),
+  };
+}
+function makeDashboardData(master, extra) {
+  const rows = master.records;
+  const fields = master.columns;
+  if (!fields.includes('audit_source_file') || !fields.includes('audit_record_number') || !fields.includes('Highway')) {
+    throw new Error('This is not a Chapter 950 audit master CSV: required audit columns are missing.');
+  }
+  const firstOriginal = fields.indexOf('Highway');
+  const firstHelper = fields.indexOf('DescriptionField');
+  const originalFields = fields.slice(firstOriginal, firstHelper > firstOriginal ? firstHelper : fields.length);
+  const fileMap = new Map();
+  for (const r of rows) {
+    r.audit_record_number = Number(r.audit_record_number);
+    r.audit_flag_count = Number(r.audit_flag_count || 0);
+    const name = r.audit_source_file;
+    if (!fileMap.has(name)) fileMap.set(name, {
+      file: name, schedule_name: r.audit_schedule_name || name,
+      current_to: r.audit_current_to || '', status: 'parsed',
+      headers: originalFields, accepted_records: 0, duplicate_occurrences: 0
+    });
+    fileMap.get(name).accepted_records++;
+  }
+  const report = extra.inventory || null;
+  if (report && Array.isArray(report.files)) {
+    for (const info of report.files) if (fileMap.has(info.file)) {
+      const f = fileMap.get(info.file);
+      f.headers = info.headers || f.headers;
+      f.current_to = info.current_to || f.current_to;
+      f.status = info.status || f.status;
+    }
+  }
+  const files = [...fileMap.values()];
+  const duplicatesById = new Map();
+  for (const r of rows) if (r.audit_duplicate_group) {
+    const id = r.audit_duplicate_group;
+    if (!duplicatesById.has(id)) duplicatesById.set(id, {group:id,source_file:r.audit_source_file,records:[]});
+    duplicatesById.get(id).records.push(r.audit_record_number);
+  }
+  const duplicates = [...duplicatesById.values()].map(g => ({...g, duplicates: g.records.length - 1}));
+  for (const g of duplicates) if (fileMap.has(g.source_file)) fileMap.get(g.source_file).duplicate_occurrences += g.duplicates;
+
+  const coverage = Object.fromEntries(['Location','Between','Side'].map(c => [c, {populated:0,blanks:0,absent:0}]));
+  const allGroups = new Map();
+  for (const r of rows) for (const col of ['Location','Between','Side']) {
+    const tag = col.toLowerCase();
+    const raw = col === 'Side' ? (r.audit_spatial_side_source_value || '') : (r[col] || '');
+    if (!raw.trim()) {coverage[col].blanks++;continue;}
+    coverage[col].populated++;
+    // Use field-specific category labels already recorded in the master CSV.
+    const family = (col === 'Side' ? (r.audit_spatial_side_source_category || r.audit_side_category) :
+        col === 'Location' ? (r.audit_location_field_category || r.audit_location_category) :
+        r.audit_between_category) || 'Unclassified';
+    const form = r['audit_spatial_' + tag + '_form'] || 'Other wording (review)';
+    const key = JSON.stringify([col, family, form]);
+    if (!allGroups.has(key)) allGroups.set(key, {
+      column:col, family, form, count:0, distinct:new Set(), features:{}, examples:[], members:[]
+    });
+    const g = allGroups.get(key);
+    g.count++;
+    if (!g.distinct.has(raw) && g.examples.length < 5) g.examples.push({
+      original: raw, source_file:r.audit_source_file,
+      source_column: col, record_number:r.audit_record_number,
+      schedule_name:r.audit_schedule_name,street:r.Highway
+    });
+    g.distinct.add(raw);
+    for (const [feature, has] of Object.entries(getPatternFeatures(raw))) if (has) g.features[feature] = (g.features[feature] || 0) + 1;
+    g.members.push(r);
+  }
+  const patterns = [];
+  for (const col of ['Location','Between','Side']) {
+    const groups = [...allGroups.values()].filter(g => g.column === col)
+      .sort((a,b) => b.count-a.count || a.family.localeCompare(b.family) || a.form.localeCompare(b.form));
+    for (let k = 0; k < groups.length; k++) {
+      const g = groups[k], id = col.toUpperCase() + '-' + String(k + 1).padStart(4,'0');
+      patterns.push({id,column:col,family:g.family,form:g.form,count:g.count,
+        distinct_wordings:g.distinct.size,features:g.features,examples:g.examples});
+      for (const r of g.members) r['audit_spatial_'+col.toLowerCase()+'_pattern'] = id;
+    }
+  }
+
+  let issues = extra.issues || null;
+  if (!issues) {
+    issues = [];
+    for (const r of rows) if (r.audit_flag_details) {
+      let flags;
+      try { flags = JSON.parse(r.audit_flag_details); } catch { flags = []; }
+      if (Array.isArray(flags)) for (const flag of flags) {
+        issues.push({source_file:r.audit_source_file,record_number:r.audit_record_number,
+          scope:'record',...flag});
+      }
+    }
+  }
+  const streetRows = extra.street || [];
+  const typoRows = extra.typos || [];
+  const countBy = (arr,key) => {
+    const out={}; for (const x of arr) out[x[key]]=(out[x[key]]||0)+1; return out;
+  };
+  const labels = {
+    potential_spelling_typo:'Potential spelling error (review required)',
+    exact_duplicate_beyond_first:'Same entire source row appears more than once',
+    trim_case_variant:'Case/whitespace variation within a schedule',
+    cross_schedule_text_variant:'Case/whitespace variation across schedules',
+    surrounding_whitespace:'Leading or trailing whitespace',
+    location_like_highway:'Location wording in Highway field',
+    highway_equals_location:'Highway matches Location/Between text',
+    lowercase_highway:'Highway value in lowercase',
+    repeated_bylaw_prefix:'Repeated bylaw prefix',
+    clock_value_review:'Time token needs review',
+    missing_schedule_title:'Missing schedule title',
+    unrecognized_current_to:'Unrecognized snapshot date',
+    field_count_mismatch:'Field-count mismatch',
+    repeated_header:'Repeated header',
+    file_read_or_layout_failure:'Source parsing failure',
+    source_changed_or_unverifiable:'Source verification issue'
+  };
+  return {
+    rows,fields:originalFields,files,patterns,duplicates,coverage,issues,labels,
+    excluded:report ? files.reduce((n,f) => n + Number((report.files.find(x=>x.file===f.file)||{}).rejected_records||0),0) : 0,
+    cross_group_count:report && report.cross_schedule_place_groups != null ? Number(report.cross_schedule_place_groups) :
+      new Set(rows.map(r=>r.audit_place_group).filter(Boolean)).size,
+    comparison_skipped:report ? Number(report.place_comparison_skipped||0) : 0,
+    text_validation:{references:report?.text_validation_references || {}, spelling:typoRows,
+      streets:streetRows.filter(x=> !['EXACT','TCL_MENTION'].includes(x.match_status)),
+      street_total:streetRows.length,
+      street_by_column:countBy(streetRows,'source_column'),
+      street_summary:countBy(streetRows,'match_status')}
+  };
+}
+async function loadChapter950Files() {
+  const picker = document.getElementById('csvFiles');
+  const status = document.getElementById('csvStatus');
+  const chosen = new Map([...picker.files].map(f => [f.name.toLowerCase(),f]));
+  const masterFile = chosen.get('master_records.csv');
+  if (!masterFile) {status.textContent = 'Select master_records.csv (other audit outputs are optional).';return;}
+  try {
+    status.textContent = 'Reading and classifying local CSVs…';
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const master = parseCSV(await masterFile.text());
+    const optional = async name => chosen.has(name) ? parseCSV(await chosen.get(name).text()).records : null;
+    const report = chosen.get('audit_inventory.json');
+    const extra = {
+      inventory: report ? JSON.parse(await report.text()) : null,
+      issues: await optional('flagged_records.csv'),
+      street: (await optional('street_name_validation.csv')) || [],
+      typos: (await optional('text_typo_candidates.csv')) || []
+    };
+    const data = makeDashboardData(master,extra);
+    initializeDashboard(data);
+    status.textContent = 'Loaded ' + data.rows.length.toLocaleString() + ' records from ' + data.files.length + ' schedules. To load another dataset, refresh the page.';
+    picker.disabled = true;
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Could not load data: ' + error.message;
+  }
+}
+document.getElementById('loadCsvButton').addEventListener('click', loadChapter950Files);
+</script></body></html>
